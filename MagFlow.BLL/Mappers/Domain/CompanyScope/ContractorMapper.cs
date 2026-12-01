@@ -13,8 +13,27 @@ namespace MagFlow.BLL.Mappers.Domain.CompanyScope
     {
         public static Contractor ToEntity(this ContractorFormModel model, Guid createdById)
         {
-            var info = model.GeneralInformation;
+            var info = model.ToGeneralInformationValues();
             return new Contractor
+            {
+                Name = info.Name,
+                TaxNumber = info.TaxNumber,
+                ContactPhone = info.ContactPhone,
+                ContactEmail = info.ContactEmail,
+                Address = info.Address,
+                PostalCode = info.PostalCode,
+                City = info.City,
+                Country = info.Country,
+                CreatedAt = DateTime.UtcNow,
+                CreatedById = createdById,
+                Status = Enums.EntityStatus.Active
+            };
+        }
+
+        public static ContractorFormGeneralInformation ToGeneralInformationValues(this ContractorFormModel model)
+        {
+            var info = model.GeneralInformation;
+            return new ContractorFormGeneralInformation
             {
                 Name = info.Name.Trim(),
                 TaxNumber = TrimOptional(info.TaxNumber),
@@ -23,10 +42,7 @@ namespace MagFlow.BLL.Mappers.Domain.CompanyScope
                 Address = TrimOptional(info.Address),
                 PostalCode = TrimOptional(info.PostalCode),
                 City = TrimOptional(info.City),
-                Country = TrimOptional(info.Country),
-                CreatedAt = DateTime.UtcNow,
-                CreatedById = createdById,
-                Status = Enums.EntityStatus.Active
+                Country = TrimOptional(info.Country)
             };
 
             static string? TrimOptional(string? value) =>

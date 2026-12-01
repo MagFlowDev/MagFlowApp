@@ -1,0 +1,148 @@
+﻿@using FluentValidation
+@using MagFlow.BLL.Helpers
+@using MagFlow.Shared.DTOs.CompanyScope
+@using MagFlow.Shared.Models
+@using MagFlow.Shared.Models.Enumerators
+@using MagFlow.Shared.Models.FormModels
+@using MagFlow.Web.Components.Buttons
+@using Microsoft.AspNetCore.Components.Authorization
+@using MudBlazor
+
+@inject IValidator<ContractorFormModel> Validator
+@inherits AuthComponentBase
+
+<div class="d-flex flex-column align-items-start w-100" style="max-width: 590px; max-height: calc(100% - 24px); min-height: 0; gap: 24px; padding-right: 40px; margin-top: 24px;">
+    <MudText Typo="Typo.subtitle1" Style="font-weight: 500" Class="flex-shrink-0">@Localizer[Langs.GeneralInformation]</MudText>
+    <EditForm EditContext="@_editContext" OnSubmit="Submit" novalidate="novalidate"
+              class="align-self-stretch d-flex flex-column align-items-start" style="gap: 16px; padding-bottom: 24px; min-height: 0;">
+        <div class="d-flex flex-column align-items-start align-self-stretch" style="gap: 24px; min-height: 0;">
+            <div class="d-flex flex-column align-items-start align-self-stretch overflow-y-auto" style="gap: 24px; min-height: 0; margin-top: -8px; padding-top: 8px; padding-right: 10px;">
+                <MudTextField T="string" Label="@Localizer[Langs.Name]"
+                              Placeholder="@Localizer[Langs.Name]" Variant="Variant.Outlined" Class="w-100 my-0"
+                              ShrinkLabel="true" Immediate="true" ReadOnly="@ReadOnly"
+                              @bind-Value="_model.GeneralInformation.Name" For="@(() => _model.GeneralInformation.Name)" />
+                <MudTextField T="string?" Label="@Localizer[Langs.TaxNumber]"
+                              Placeholder="@Localizer[Langs.ContractorTaxNumberExample]" Variant="Variant.Outlined" Class="w-100 my-0"
+                              ShrinkLabel="true" Immediate="true" ReadOnly="@ReadOnly"
+                              @bind-Value="_model.GeneralInformation.TaxNumber" For="@(() => _model.GeneralInformation.TaxNumber)" />
+                <MudTextField T="string?" Label="@Localizer[Langs.Phone]"
+                              Placeholder="@Localizer[Langs.ExamplePhoneNumber]" Variant="Variant.Outlined" Class="w-100 my-0"
+                              ShrinkLabel="true" Immediate="true" ReadOnly="@ReadOnly" InputType="InputType.Telephone"
+                              @bind-Value="_model.GeneralInformation.ContactPhone" For="@(() => _model.GeneralInformation.ContactPhone)" />
+                <MudTextField T="string?" Label="@Localizer[Langs.Email]"
+                              Placeholder="@Localizer[Langs.ContractorEmailExample]" Variant="Variant.Outlined" Class="w-100 my-0"
+                              ShrinkLabel="true" Immediate="true" ReadOnly="@ReadOnly" InputType="InputType.Email"
+                              @bind-Value="_model.GeneralInformation.ContactEmail" For="@(() => _model.GeneralInformation.ContactEmail)" />
+                <MudText Typo="Typo.subtitle2">@Localizer[Langs.Address]</MudText>
+                <MudGrid Spacing="2">
+                    <MudItem xs="12" sm="6">
+                        <MudTextField T="string?" Label="@Localizer[Langs.StreetAndNumber]"
+                                      Placeholder="@Localizer[Langs.ContractorStreetExample]" Variant="Variant.Outlined" Class="w-100 my-0"
+                                      ShrinkLabel="true" Immediate="true" ReadOnly="@ReadOnly"
+                                      @bind-Value="_model.GeneralInformation.Address" For="@(() => _model.GeneralInformation.Address)" />
+                    </MudItem>
+                    <MudItem xs="12" sm="6">
+                        <MudTextField T="string?" Label="@Localizer[Langs.ZipCode]"
+                                      Placeholder="@Localizer[Langs.ContractorZipCodeExample]" Variant="Variant.Outlined" Class="w-100 my-0"
+                                      ShrinkLabel="true" Immediate="true" ReadOnly="@ReadOnly"
+                                      @bind-Value="_model.GeneralInformation.PostalCode" For="@(() => _model.GeneralInformation.PostalCode)" />
+                    </MudItem>
+                    <MudItem xs="12" sm="6">
+                        <MudTextField T="string?" Label="@Localizer[Langs.City]"
+                                      Placeholder="@Localizer[Langs.City]" Variant="Variant.Outlined" Class="w-100 my-0"
+                                      ShrinkLabel="true" Immediate="true" ReadOnly="@ReadOnly"
+                                      @bind-Value="_model.GeneralInformation.City" For="@(() => _model.GeneralInformation.City)" />
+                    </MudItem>
+                    <MudItem xs="12" sm="6">
+                        <MudTextField T="string?" Label="@Localizer[Langs.Country]"
+                                      Placeholder="@Localizer[Langs.Country]" Variant="Variant.Outlined" Class="w-100 my-0"
+                                      ShrinkLabel="true" Immediate="true" ReadOnly="@ReadOnly"
+                                      @bind-Value="_model.GeneralInformation.Country" For="@(() => _model.GeneralInformation.Country)" />
+                    </MudItem>
+                </MudGrid>
+            </div>
+            @if (IsAvailableForEditing)
+            {
+                <AuthorizeView Policy="@MagFlow.Shared.Constants.Policies.Claims.CONTRACTORS_EDIT">
+                    <Authorized Context="authorization">
+                        <LoadingButton Loading="Submitting" Disabled="@(IsBusy || _validating)"
+                                       Class="flex-shrink-0" Color="Color.Primary" Variant="Variant.Filled"
+                                       ButtonType="ButtonType.Submit">
+                            @Localizer[Langs.Save]
+                        </LoadingButton>
+                    </Authorized>
+                </AuthorizeView>
+            }
+        </div>
+    </EditForm>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public ContractorDTO Contractor { get; set; } = default!;
+
+    [Parameter]
+    public EventCallback<ContractorFormModel> OnSave { get; set; }
+
+    [Parameter]
+    public bool IsBusy { get; set; }
+
+    [Parameter]
+    public bool Submitting { get; set; }
+
+    private ContractorDTO? _loadedContractor;
+    private ContractorFormModel _model = default!;
+    private EditContext _editContext = default!;
+    private ValidationMessageStore _messages = default!;
+    private bool _validating;
+
+    private bool IsAvailableForEditing => Contractor.RemovedAt is null &&
+                                          Contractor.Status != Enums.EntityStatus.Deleted;
+
+    private bool ReadOnly => IsBusy || _validating || !IsAvailableForEditing ||
+                             !HasModulePermission("Contractors", PermissionFlags.Edit);
+
+    protected override void OnParametersSet()
+    {
+        if (ReferenceEquals(_loadedContractor, Contractor))
+            return;
+
+        _loadedContractor = Contractor;
+        _model = new ContractorFormModel
+        {
+            GeneralInformation = new ContractorFormGeneralInformation
+            {
+                Name = Contractor.Name,
+                TaxNumber = Contractor.TaxNumber,
+                ContactPhone = Contractor.ContactPhone,
+                ContactEmail = Contractor.ContactEmail,
+                Address = Contractor.Address,
+                PostalCode = Contractor.PostalCode,
+                City = Contractor.City,
+                Country = Contractor.Country
+            }
+        };
+        _editContext = new EditContext(_model);
+        _messages = new ValidationMessageStore(_editContext);
+    }
+
+    private async Task Submit()
+    {
+        if (ReadOnly)
+            return;
+
+        _validating = true;
+        try
+        {
+            var isValid = await _messages.IsFormValid(Validator, _model);
+            _editContext.NotifyValidationStateChanged();
+
+            if (isValid)
+                await OnSave.InvokeAsync(_model);
+        }
+        finally
+        {
+            _validating = false;
+        }
+    }
+}

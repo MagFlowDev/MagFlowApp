@@ -43,6 +43,14 @@ namespace MagFlow.Web.Pages.Modules.Contractors
             };
         }
 
+        private void OpenContractorDetails(ContractorDTO contractor)
+        {
+            if (!HasModulePermission("Contractors", PermissionFlags.Read))
+                return;
+
+            NavigationManager.NavigateTo($"/contractor/{contractor.Id}");
+        }
+
         private async Task RestoreContractorsAsync(ContractorDTO? row = null)
         {
             if (!HasModulePermission("Contractors", PermissionFlags.Edit) || _isRestoring)

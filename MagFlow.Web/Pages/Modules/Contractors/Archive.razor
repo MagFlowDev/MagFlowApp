@@ -11,11 +11,12 @@
 @inject IContractorService ContractorService
 @inject IDialogService DialogService
 @inject ISnackbar Snackbar
+@inject NavigationManager NavigationManager
 @inherits AuthComponentBase
 
 <MagFlowDataGrid @ref="_archiveGrid" T="ContractorDTO" ServerData="LoadArchiveAsync"
                  DataGridId="@MagFlow.Shared.Constants.Identificators.DataGridID.CONTRACTORS_ARCHIVE"
-                 MultiSelection="true" SelectedItemsChanged="@((HashSet<ContractorDTO> _) => StateHasChanged())">
+                 OnRowClicked="OpenContractorDetails" MultiSelection="true" SelectedItemsChanged="@((HashSet<ContractorDTO> _) => StateHasChanged())">
     <ToolBarContent>
         <MudText Typo="Typo.h6">@Localizer[Langs.Archive]</MudText>
         <MudSpacer />
@@ -83,6 +84,14 @@
         </PropertyColumn>
         <MagFlowActionColumn T="ContractorDTO" Title="@Localizer[Langs.Actions]">
             <CellTemplate>
+                <AuthorizeView Policy="@MagFlow.Shared.Constants.Policies.Claims.CONTRACTORS_READ">
+                    <Authorized Context="authorization">
+                        <MudTooltip Text="@Localizer[Langs.Open]" Delay="@Constants.Tooltip.DELAY">
+                            <MudIconButton Size="Size.Small" Icon="@Icons.Material.Outlined.OpenInNew"
+                                           OnClick="() => OpenContractorDetails(context.Item)" />
+                        </MudTooltip>
+                    </Authorized>
+                </AuthorizeView>
                 <AuthorizeView Policy="@MagFlow.Shared.Constants.Policies.Claims.CONTRACTORS_EDIT">
                     <Authorized Context="authorization">
                         <MudTooltip Text="@Localizer[Langs.Restore]" Delay="@Constants.Tooltip.DELAY">

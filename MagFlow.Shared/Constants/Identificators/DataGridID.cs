@@ -37,6 +37,11 @@ namespace MagFlow.Shared.Constants.Identificators
 
         public const string CONTRACTORS_LIST = "CONTRACTORS_LIST";
         public const string CONTRACTORS_ARCHIVE = "CONTRACTORS_ARCHIVE";
+        public const string CONTRACTOR_ORDERS = "CONTRACTOR_ORDERS";
+        public const string CONTRACTOR_DELIVERIES = "CONTRACTOR_DELIVERIES";
+        public const string CONTRACTOR_DOCUMENTS = "CONTRACTOR_DOCUMENTS";
+        public const string CONTRACTOR_HISTORY = "CONTRACTOR_HISTORY";
+        public const string CONTRACTOR_CONTACTS = "CONTRACTOR_CONTACTS";
 
     }
 }
