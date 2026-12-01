@@ -221,7 +221,7 @@ namespace MagFlow.Web.Resources {
                 return ResourceManager.GetString("AddContact", resourceCulture);
             }
         }
-
+        
         /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Dodaj kontrahenta.
         /// </summary>
@@ -1283,7 +1283,7 @@ namespace MagFlow.Web.Resources {
                 return ResourceManager.GetString("DeleteContactPrompt", resourceCulture);
             }
         }
-
+        
         /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Potwierdź usunięcie kontrahenta.
         /// </summary>
@@ -1643,7 +1643,7 @@ namespace MagFlow.Web.Resources {
                 return ResourceManager.GetString("DeliveriesHistory", resourceCulture);
             }
         }
-
+        
         /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Jednostka pochodna.
         /// </summary>
@@ -1742,7 +1742,7 @@ namespace MagFlow.Web.Resources {
                 return ResourceManager.GetString("DocumentDate", resourceCulture);
             }
         }
-
+        
         /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Numer dokumentu.
         /// </summary>
@@ -1751,7 +1751,7 @@ namespace MagFlow.Web.Resources {
                 return ResourceManager.GetString("DocumentNumber", resourceCulture);
             }
         }
-
+        
         /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Dokumenty.
         /// </summary>
@@ -1769,7 +1769,7 @@ namespace MagFlow.Web.Resources {
                 return ResourceManager.GetString("DocumentsHistory", resourceCulture);
             }
         }
-
+        
         /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Dokumenty.
         /// </summary>
@@ -1832,7 +1832,7 @@ namespace MagFlow.Web.Resources {
                 return ResourceManager.GetString("EditContact", resourceCulture);
             }
         }
-
+        
         /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Edytuj przelicznik.
         /// </summary>
@@ -3434,7 +3434,7 @@ namespace MagFlow.Web.Resources {
                 return ResourceManager.GetString("OrderDueDate", resourceCulture);
             }
         }
-
+        
         /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Numer zamówienia.
         /// </summary>
@@ -3443,7 +3443,7 @@ namespace MagFlow.Web.Resources {
                 return ResourceManager.GetString("OrderNumber", resourceCulture);
             }
         }
-
+        
         /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Zamówienia.
         /// </summary>
@@ -3461,7 +3461,16 @@ namespace MagFlow.Web.Resources {
                 return ResourceManager.GetString("OrdersHistory", resourceCulture);
             }
         }
-
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Lista zamówień.
+        /// </summary>
+        public static string OrdersList {
+            get {
+                return ResourceManager.GetString("OrdersList", resourceCulture);
+            }
+        }
+        
         /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Zamówienia.
         /// </summary>

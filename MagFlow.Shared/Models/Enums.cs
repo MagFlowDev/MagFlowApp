@@ -357,6 +357,12 @@ namespace MagFlow.Shared.Models
 
     public static class SectionsEnums
     {
+        public enum OrdersModuleSection
+        {
+            OrdersList,
+            Archive
+        }
+
         public enum ContractorsModuleSection
         {
             ContractorsList,

@@ -186,4 +186,16 @@
   <data name="UnitsMustVary" xml:space="preserve">
     <value>Jednostki muszą się różnić.</value>
   </data>
+  <data name="OrderInformationRequired" xml:space="preserve">
+    <value>Uzupełnij dane zamówienia.</value>
+  </data>
+  <data name="OrderNumberRequired" xml:space="preserve">
+    <value>Wpisz numer zamówienia.</value>
+  </data>
+  <data name="ContractorRequired" xml:space="preserve">
+    <value>Wybierz kontrahenta.</value>
+  </data>
+  <data name="OrderDateRequired" xml:space="preserve">
+    <value>Wybierz datę zamówienia.</value>
+  </data>
 </root>

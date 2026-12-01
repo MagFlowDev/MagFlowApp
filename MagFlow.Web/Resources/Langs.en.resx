@@ -2151,4 +2151,7 @@
   <data name="EditContact" xml:space="preserve">
     <value>Edit contact</value>
   </data>
+  <data name="OrdersList" xml:space="preserve">
+    <value>Orders list</value>
+  </data>
 </root>

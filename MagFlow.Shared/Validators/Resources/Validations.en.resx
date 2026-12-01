@@ -186,4 +186,16 @@
   <data name="UnitsMustVary" xml:space="preserve">
     <value>Units must vary.</value>
   </data>
+  <data name="OrderInformationRequired" xml:space="preserve">
+    <value>Enter the order details.</value>
+  </data>
+  <data name="OrderNumberRequired" xml:space="preserve">
+    <value>Enter the order number.</value>
+  </data>
+  <data name="ContractorRequired" xml:space="preserve">
+    <value>Select a contractor.</value>
+  </data>
+  <data name="OrderDateRequired" xml:space="preserve">
+    <value>Select the order date.</value>
+  </data>
 </root>

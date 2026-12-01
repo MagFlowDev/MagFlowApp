@@ -1,0 +1,38 @@
+﻿@using MagFlow.BLL.Helpers
+@using MagFlow.Shared.DTOs.CompanyScope
+@using MagFlow.Shared.Models
+@using MagFlow.Web.Components.DataGrid
+@using MudBlazor
+
+<MagFlowDataGrid T="OrderDTO" Items="Items" DataGridId="ORDERS_LIST" DisableFiltering="true">
+    <ToolBarContent>
+        <MudText Typo="Typo.h6">@Localizer[Langs.OrdersList]</MudText>
+    </ToolBarContent>
+    <Columns>
+        <MagFlowPropertyColumn T="OrderDTO" TProperty="string" TFilter="string"
+                               Title="@Localizer[Langs.OrderNumber]" Property="order => order.OrderNumber"
+                               MagFlowSortable="true" />
+        <MagFlowPropertyColumn T="OrderDTO" TProperty="string?" TFilter="string"
+                               Title="@Localizer[Langs.Contractor]" Property="order => order.ContractorName"
+                               MagFlowSortable="true" />
+        <MagFlowTemplateColumn T="OrderDTO" TFilter="Enums.EntityStatus" Title="@Localizer[Langs.Status]">
+            <CellTemplate>
+                <MudChip T="string" Class="m-0" Size="Size.Small"
+                         Variant="Variant.Filled" Color="@context.Item.Status.ToColor()">
+                    @context.Item.Status.GetDisplayName(Localizer)
+                </MudChip>
+            </CellTemplate>
+        </MagFlowTemplateColumn>
+        <MagFlowPropertyColumn T="OrderDTO" TProperty="string?" TFilter="string"
+                               Title="@Localizer[Langs.Type]" Property="order => order.OrderTypeName"
+                               MagFlowSortable="true" />
+        <MagFlowPropertyColumn T="OrderDTO" TProperty="decimal?" TFilter="decimal"
+                               Title="@Localizer[Langs.Value]" Property="order => order.Value"
+                               MagFlowSortable="true" />
+        <MagFlowPropertyColumn T="OrderDTO" TProperty="DateTime?" TFilter="DateTime"
+                               Title="@Localizer[Langs.CreationDate]" Property="order => order.CreatedAt"
+                               MagFlowSortable="true">
+            <CellTemplate>@context.Item.CreatedAt?.ToLocalTime().ToShortDateString()</CellTemplate>
+        </MagFlowPropertyColumn>
+    </Columns>
+</MagFlowDataGrid>

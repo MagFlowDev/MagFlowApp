@@ -2152,4 +2152,7 @@ i uprawnieniami użytkowników</value>
   <data name="EditContact" xml:space="preserve">
     <value>Edytuj kontakt</value>
   </data>
+  <data name="OrdersList" xml:space="preserve">
+    <value>Lista zamówień</value>
+  </data>
 </root>

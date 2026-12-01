@@ -97,6 +97,15 @@ namespace MagFlow.Shared.Validators.Resources {
         }
         
         /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Wybierz kontrahenta..
+        /// </summary>
+        public static string ContractorRequired {
+            get {
+                return ResourceManager.GetString("ContractorRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Wybierz datę późniejszą niż dzisiejsza..
         /// </summary>
         public static string DateLaterThanToday {
@@ -159,6 +168,33 @@ namespace MagFlow.Shared.Validators.Resources {
             }
         }
         
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Wybierz datę zamówienia..
+        /// </summary>
+        public static string OrderDateRequired {
+            get {
+                return ResourceManager.GetString("OrderDateRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Uzupełnij dane zamówienia..
+        /// </summary>
+        public static string OrderInformationRequired {
+            get {
+                return ResourceManager.GetString("OrderInformationRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Wpisz numer zamówienia..
+        /// </summary>
+        public static string OrderNumberRequired {
+            get {
+                return ResourceManager.GetString("OrderNumberRequired", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Parametr jest wymagany..
         /// </summary>
