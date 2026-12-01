@@ -246,6 +246,25 @@ przy okazji niezwiązanego zadania.
 - Teksty UI i walidacji lokalizuj w zasobach resx (bazowe, pl, en).
   Nie edytuj ręcznie generowanych Langs.Designer.cs i Validations.Designer.cs.
 
+## Spójność stron i komponentów UI
+
+- Przed zaprojektowaniem lub zmianą widoku znajdź działający widok MagFlow
+  o tej samej funkcji. Porównaj kod od kontenera strony do formularza lub tabeli,
+  również wtedy, gdy użytkownik dołącza makietę. W propozycji wskaż widok,
+  z którego bierzesz strukturę.
+- Analogiczne widoki mają mieć tę samą strukturę UI. Używaj tych samych komponentów
+  MagFlow i MudBlazor, tej samej hierarchii i zagnieżdżenia kontenerów
+  oraz tych samych klas układu i ustawień komponentów. Dostosuj pola, kolumny,
+  etykiety, akcje i uprawnienia do danego modułu.
+- Porównuj cały układ, w tym osadzenie i szerokość treści, nagłówki i etykiety pól,
+  paski akcji, nagłówki kolumn, paginację, cienie i obsługę przewijania.
+  Stosuj ten sam wzorzec obszaru przewijanego i położenia przycisków,
+  uwzględniając miejsce na pasek przewijania oraz widoczność etykiet.
+- Przy weryfikacji porównaj hierarchię, klasy i ustawienia z widokiem wzorcowym.
+  Gdy aplikacja jest dostępna do bezpiecznego sprawdzenia, porównaj oba widoki
+  w przeglądarce przy tym samym rozmiarze okna, także przy przewijaniu
+  i w pustym stanie, jeśli dotyczy.
+
 ## Narzędzia, konfiguracja i weryfikacja
 
 - Wszystkie projekty targetują net10.0; Directory.Build.props ustawia LangVersion=preview,

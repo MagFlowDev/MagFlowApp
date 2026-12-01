@@ -1,0 +1,186 @@
+﻿@using MagFlow.BLL.Services.Interfaces
+@using MagFlow.Domain.CompanyScope
+@using MagFlow.Shared.DTOs.CompanyScope
+@using MagFlow.Shared.Models
+@using MagFlow.Shared.Models.Enumerators
+@using MagFlow.Web.Components.Dialogs
+@using MagFlow.Web.Components.DataGrid
+@using MagFlow.Web.Helpers
+@using Microsoft.AspNetCore.Components.Authorization
+@using MudBlazor
+
+@inject IContractorService ContractorService
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+@inherits AuthComponentBase
+
+@if (Contractor is not null)
+{
+    <MagFlowDataGrid @key="Contractor.Id" @ref="_contactsGrid" T="ContractorContactDTO"
+                     ServerData="LoadContacts" DataGridId="@MagFlow.Shared.Constants.Identificators.DataGridID.CONTRACTOR_CONTACTS"
+                     Elevation="0">
+        <ToolBarContent>
+            <MudText Typo="Typo.subtitle1" Style="font-family: Inter, sans-serif; font-weight: 500;">@Localizer[Langs.ContactList]</MudText>
+            <MudSpacer />
+            @if (CanChangeContacts)
+            {
+                <AuthorizeView Policy="@MagFlow.Shared.Constants.Policies.Claims.CONTRACTORS_ADD">
+                    <Authorized>
+                        <MudButton Color="Color.Primary" Variant="Variant.Filled" Class="mr-2"
+                                   Disabled="@_busy" OnClick="() => OpenContactDialog()">@Localizer[Langs.AddContact]</MudButton>
+                    </Authorized>
+                </AuthorizeView>
+            }
+            <MudIconButton Color="Color.Primary" Icon="@Icons.Material.Outlined.Refresh" Class="mr-2"
+                           aria-label="@Localizer[Langs.Refresh]" OnClick="() => _contactsGrid.ReloadServerData()" />
+        </ToolBarContent>
+        <Columns>
+            <MagFlowPropertyColumn T="ContractorContactDTO" TProperty="string" TFilter="string"
+                                   Title="@Localizer[Langs.FirstName]" Property="contact => contact.FirstName"
+                                   Tag="@(nameof(ContractorContactDTO.FirstName))" MagFlowSortable="true" />
+            <MagFlowPropertyColumn T="ContractorContactDTO" TProperty="string" TFilter="string"
+                                   Title="@Localizer[Langs.LastName]" Property="contact => contact.LastName"
+                                   Tag="@(nameof(ContractorContactDTO.LastName))" MagFlowSortable="true" />
+            <MagFlowPropertyColumn T="ContractorContactDTO" TProperty="string?" TFilter="string"
+                                   Title="@Localizer[Langs.Phone]" Property="contact => contact.Phone"
+                                   Tag="@(nameof(ContractorContactDTO.Phone))" MagFlowSortable="true" />
+            <MagFlowPropertyColumn T="ContractorContactDTO" TProperty="string?" TFilter="string"
+                                   Title="@Localizer[Langs.Email]" Property="contact => contact.Email"
+                                   Tag="@(nameof(ContractorContactDTO.Email))" MagFlowSortable="true" />
+            <MagFlowActionColumn T="ContractorContactDTO" Title="@Localizer[Langs.Actions]">
+                <CellTemplate>
+                    @if (CanChangeContacts)
+                    {
+                        <AuthorizeView Policy="@MagFlow.Shared.Constants.Policies.Claims.CONTRACTORS_EDIT">
+                            <Authorized Context="editAuthorization">
+                                <MudTooltip Text="@Localizer[Langs.Edit]" Delay="@Constants.Tooltip.DELAY">
+                                    <MudIconButton Icon="@Icons.Material.Outlined.Edit" Size="Size.Small"
+                                                   Disabled="@_busy" aria-label="@Localizer[Langs.Edit]"
+                                                   OnClick="() => OpenContactDialog(context.Item)" />
+                                </MudTooltip>
+                            </Authorized>
+                        </AuthorizeView>
+                        <AuthorizeView Policy="@MagFlow.Shared.Constants.Policies.Claims.CONTRACTORS_DELETE">
+                            <Authorized Context="deleteAuthorization">
+                                <MudTooltip Text="@Localizer[Langs.Delete]" Delay="@Constants.Tooltip.DELAY">
+                                    <MudIconButton Icon="@Icons.Material.Outlined.Delete" Size="Size.Small"
+                                                   Disabled="@_busy" aria-label="@Localizer[Langs.Delete]"
+                                                   OnClick="() => DeleteContact(context.Item)" />
+                                </MudTooltip>
+                            </Authorized>
+                        </AuthorizeView>
+                    }
+                </CellTemplate>
+            </MagFlowActionColumn>
+        </Columns>
+    </MagFlowDataGrid>
+}
+
+@code {
+    [CascadingParameter(Name = "Contractor")]
+    private ContractorDTO? Contractor { get; set; }
+
+    private MudDataGrid<ContractorContactDTO> _contactsGrid = default!;
+    private bool _busy;
+    private bool CanChangeContacts => Contractor is { RemovedAt: null } contractor &&
+                                      contractor.Status != Enums.EntityStatus.Deleted;
+
+    private async Task<GridData<ContractorContactDTO>> LoadContacts(
+        GridState<ContractorContactDTO> state, CancellationToken cancellationToken)
+    {
+        if (Contractor is not { } contractor)
+            return new GridData<ContractorContactDTO> { Items = [], TotalItems = 0 };
+
+        var sort = state.SortDefinitions.FirstOrDefault();
+        var sortBy = sort?.SortBy;
+        if (Guid.TryParse(sortBy, out _))
+        {
+            sortBy = _contactsGrid.RenderedColumns.FirstOrDefault(column => column.PropertyName == sortBy)
+                ?.Tag?.ToString();
+        }
+
+        var options = new QueryOptions<ContractorContact>
+        {
+            PageNumber = state.Page,
+            PageSize = state.PageSize,
+            SortBy = sortBy ?? nameof(ContractorContactDTO.Id),
+            Descending = sort?.Descending == true
+        };
+        options.ApplyFilters(state.FilterDefinitions);
+
+        var response = await ContractorService.GetContacts(contractor.Id, options);
+        return new GridData<ContractorContactDTO>
+        {
+            Items = response.Elements,
+            TotalItems = response.TotalCount
+        };
+    }
+
+    private async Task OpenContactDialog(ContractorContactDTO? contact = null)
+    {
+        var permission = contact is null ? PermissionFlags.Add : PermissionFlags.Edit;
+        if (_busy || !CanChangeContacts || Contractor is not { } contractor ||
+            !HasModulePermission("Contractors", permission))
+            return;
+
+        _busy = true;
+        try
+        {
+            var parameters = new DialogParameters<ContractorContactDialog>
+            {
+                { dialog => dialog.ContractorId, contractor.Id },
+                { dialog => dialog.Contact, contact }
+            };
+            var title = Localizer[contact is null ? Langs.AddContact : Langs.EditContact];
+            var dialog = await DialogService.ShowAsync<ContractorContactDialog>(title, parameters,
+                new DialogOptions
+                {
+                    FullWidth = true,
+                    MaxWidth = MaxWidth.ExtraSmall,
+                    BackdropClick = false,
+                    CloseOnEscapeKey = false
+                });
+
+            if (await dialog.Result is { Canceled: false, Data: true } && Contractor?.Id == contractor.Id)
+                await _contactsGrid.ReloadServerData();
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private async Task DeleteContact(ContractorContactDTO contact)
+    {
+        if (_busy || !CanChangeContacts || Contractor is not { } contractor ||
+            !HasModulePermission("Contractors", PermissionFlags.Delete))
+            return;
+
+        _busy = true;
+        try
+        {
+            var parameters = new DialogParameters<ConfirmDeleteDialog>
+            {
+                { dialog => dialog.ContentText, Localizer[Langs.DeleteContactPrompt, contact.FirstName, contact.LastName].Value }
+            };
+            var dialog = await DialogService.ShowAsync<ConfirmDeleteDialog>(Localizer[Langs.Delete], parameters);
+            if (await dialog.Result is not { Canceled: false } ||
+                !HasModulePermission("Contractors", PermissionFlags.Delete) || Contractor?.Id != contractor.Id)
+                return;
+
+            var result = await ContractorService.DeleteContact(contractor.Id, contact.Id);
+            if (result != Enums.Result.Success)
+            {
+                Snackbar.Add(Localizer[Langs.DeleteFailed], Severity.Error);
+                return;
+            }
+
+            Snackbar.Add(Localizer[Langs.DeleteSuccess], Severity.Success);
+            await _contactsGrid.ReloadServerData();
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+}

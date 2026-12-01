@@ -1,0 +1,22 @@
+﻿@using MagFlow.Web.Components.DataGrid
+@using MudBlazor
+
+<MagFlowDataGrid T="object" Items="@(Array.Empty<object>())"
+                 DataGridId="@MagFlow.Shared.Constants.Identificators.DataGridID.CONTRACTOR_ORDERS"
+                 Elevation="0" DisableFiltering="true" SortMode="SortMode.None">
+    <ToolBarContent>
+        <MudText Typo="Typo.subtitle1" Style="font-family: Inter, sans-serif; font-weight: 500;">@Localizer[Langs.OrdersHistory]</MudText>
+        <MudSpacer />
+        <MudIconButton Color="Color.Primary" Icon="@Icons.Material.Outlined.Refresh" Disabled="true" Class="mr-2"
+                       aria-label="@Localizer[Langs.Refresh]" />
+    </ToolBarContent>
+    <Columns>
+        <MagFlowTemplateColumn T="object" TFilter="string" Title="@Localizer[Langs.OrderNumber]" />
+        <MagFlowTemplateColumn T="object" TFilter="string" Title="@Localizer[Langs.Type]" />
+        <MagFlowTemplateColumn T="object" TFilter="string" Title="@Localizer[Langs.Status]" />
+        <MagFlowTemplateColumn T="object" TFilter="string" Title="@Localizer[Langs.CreationDate]" />
+        <MagFlowTemplateColumn T="object" TFilter="string" Title="@Localizer[Langs.OrderDueDate]" />
+        <MagFlowTemplateColumn T="object" TFilter="string" Title="@Localizer[Langs.Value]" />
+        <MagFlowTemplateColumn T="object" TFilter="string" Title="@Localizer[Langs.Actions]" />
+    </Columns>
+</MagFlowDataGrid>

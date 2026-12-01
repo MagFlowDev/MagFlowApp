@@ -189,9 +189,6 @@
   <data name="ModuleOrdersTitle" xml:space="preserve">
     <value>Zamówienia</value>
   </data>
-  <data name="ModuleOrdersDesc" xml:space="preserve">
-    <value>Usprawnij cały proces obsługi klienta i dostawców dzięki szybkiemu tworzeniu, śledzeniu i realizacji zamówień w jednym miejscu.</value>
-  </data>
   <data name="ModuleWaresTitle" xml:space="preserve">
     <value>Towary</value>
   </data>
@@ -2097,5 +2094,62 @@ i uprawnieniami użytkowników</value>
   </data>
   <data name="AddContractor" xml:space="preserve">
     <value>Dodaj kontrahenta</value>
+  </data>
+  <data name="RestoreContractorConfirmation" xml:space="preserve">
+    <value>Potwierdź przywrócenie kontrahenta</value>
+  </data>
+  <data name="RestoreContractorConfirmation_Few" xml:space="preserve">
+    <value>Czy na pewno chcesz przywrócić {0} kontrahentów?</value>
+  </data>
+  <data name="RestoreContractorConfirmation_Many" xml:space="preserve">
+    <value>Czy na pewno chcesz przywrócić {0} kontrahentów?</value>
+  </data>
+  <data name="RestoreContractorConfirmation_One" xml:space="preserve">
+    <value>Czy na pewno chcesz przywrócić kontrahenta '{0}'?</value>
+  </data>
+  <data name="Deliveries" xml:space="preserve">
+    <value>Dostawy</value>
+  </data>
+  <data name="ContactList" xml:space="preserve">
+    <value>Lista kontaktów</value>
+  </data>
+  <data name="ModuleOrdersDesc" xml:space="preserve">
+    <value>Usprawnij cały proces obsługi klienta i dostawców dzięki szybkiemu tworzeniu, śledzeniu i realizacji zamówień w jednym miejscu.</value>
+  </data>
+  <data name="Orders" xml:space="preserve">
+    <value>Zamówienia</value>
+  </data>
+  <data name="Documents" xml:space="preserve">
+    <value>Dokumenty</value>
+  </data>
+  <data name="DeliveriesHistory" xml:space="preserve">
+    <value>Historia dostaw</value>
+  </data>
+  <data name="DocumentDate" xml:space="preserve">
+    <value>Data dokumentu</value>
+  </data>
+  <data name="DocumentNumber" xml:space="preserve">
+    <value>Numer dokumentu</value>
+  </data>
+  <data name="DocumentsHistory" xml:space="preserve">
+    <value>Historia dokumentów</value>
+  </data>
+  <data name="OrderDueDate" xml:space="preserve">
+    <value>Termin realizacji</value>
+  </data>
+  <data name="OrderNumber" xml:space="preserve">
+    <value>Numer zamówienia</value>
+  </data>
+  <data name="OrdersHistory" xml:space="preserve">
+    <value>Historia zamówień</value>
+  </data>
+  <data name="AddContact" xml:space="preserve">
+    <value>Dodaj kontakt</value>
+  </data>
+  <data name="DeleteContactPrompt" xml:space="preserve">
+    <value>Czy chcesz usunąć kontakt „{0} {1}”?</value>
+  </data>
+  <data name="EditContact" xml:space="preserve">
+    <value>Edytuj kontakt</value>
   </data>
 </root>

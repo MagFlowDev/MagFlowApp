@@ -413,6 +413,16 @@ namespace MagFlow.Shared.Models
             History
         }
 
+        public enum  ContractorDetailsSection
+        {
+            GeneralInformation,
+            Contacts,
+            Orders,
+            Deliveries,
+            Documents,
+            History
+        }
+
         public enum UserDetailsSection
         {
             Profile,

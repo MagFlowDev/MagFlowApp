@@ -16,6 +16,7 @@ namespace MagFlow.EF
         private readonly int _companyNumber;
 
         public DbSet<Contractor> Contractors { get; set; }
+        public DbSet<ContractorContact> ContractorContacts { get; set; }
         public DbSet<CustomParameter> CustomParameters { get; set; }
         public DbSet<Document> Documents { get; set; }
         public DbSet<DocumentItem> DocumentItems { get; set; }
@@ -114,6 +115,7 @@ namespace MagFlow.EF
 
             builder.Entity<Contractor>().HasMany(c => c.Orders).WithOne(o => o.Contractor);
             builder.Entity<Contractor>().HasMany(c => c.Documents).WithOne(d => d.Contractor);
+            builder.Entity<ContractorContact>().HasOne<Contractor>().WithMany().HasForeignKey(contact => contact.ContractorId).OnDelete(DeleteBehavior.NoAction);
             builder.Entity<Document>().HasMany(d => d.Orders).WithOne(o => o.Document);
             builder.Entity<Document>().HasMany(d => d.Items).WithOne(i => i.DocumentHeader);
             builder.Entity<Document>().HasMany(d => d.Processes).WithOne(p => p.Document);

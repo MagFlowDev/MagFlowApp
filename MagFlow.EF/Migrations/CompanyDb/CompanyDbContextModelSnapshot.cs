@@ -102,6 +102,41 @@ namespace MagFlow.EF.Migrations.CompanyDb
                     b.ToTable("Contractors");
                 });
 
+            modelBuilder.Entity("MagFlow.Domain.CompanyScope.ContractorContact", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ContractorId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Phone")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("RemovedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContractorId");
+
+                    b.ToTable("ContractorContacts");
+                });
+
             modelBuilder.Entity("MagFlow.Domain.CompanyScope.CustomParameter", b =>
                 {
                     b.Property<int>("Id")
@@ -2131,6 +2166,15 @@ namespace MagFlow.EF.Migrations.CompanyDb
                         .IsRequired();
 
                     b.Navigation("CreatedBy");
+                });
+
+            modelBuilder.Entity("MagFlow.Domain.CompanyScope.ContractorContact", b =>
+                {
+                    b.HasOne("MagFlow.Domain.CompanyScope.Contractor", null)
+                        .WithMany()
+                        .HasForeignKey("ContractorId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("MagFlow.Domain.CompanyScope.CustomParameter", b =>
