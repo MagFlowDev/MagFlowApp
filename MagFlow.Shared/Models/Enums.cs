@@ -241,6 +241,9 @@ namespace MagFlow.Shared.Models
 
             [Display(Name = "Canceled")]
             Canceled = 13,
+
+            [Display(Name = "OrderStatusNew")]
+            New = 14,
         }
 
         public enum OverallState
@@ -357,6 +360,15 @@ namespace MagFlow.Shared.Models
 
     public static class SectionsEnums
     {
+        public enum OrderDetailsSection
+        {
+            GeneralInformation,
+            Processes,
+            Deliveries,
+            Documents,
+            History
+        }
+
         public enum OrdersModuleSection
         {
             OrdersList,

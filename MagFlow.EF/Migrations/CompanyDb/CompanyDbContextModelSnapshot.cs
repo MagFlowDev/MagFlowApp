@@ -913,7 +913,7 @@ namespace MagFlow.EF.Migrations.CompanyDb
                     b.Property<Guid?>("ConfirmedById")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int>("ContractorId")
+                    b.Property<int?>("ContractorId")
                         .HasColumnType("int");
 
                     b.Property<int?>("ContractorId1")
@@ -938,6 +938,30 @@ namespace MagFlow.EF.Migrations.CompanyDb
                     b.Property<int>("OrderTypeId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("OriginalOrderId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("PlannedCompletionDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("PlannedMaterialDeliveryDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("PlannedReceiptDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("PlannedWarehouseId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("RemovedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("RentalFrom")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("RentalTo")
+                        .HasColumnType("datetime2");
+
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
@@ -952,6 +976,10 @@ namespace MagFlow.EF.Migrations.CompanyDb
                     b.HasIndex("CreatedById");
 
                     b.HasIndex("OrderTypeId");
+
+                    b.HasIndex("OriginalOrderId");
+
+                    b.HasIndex("PlannedWarehouseId");
 
                     b.ToTable("Orders");
                 });
@@ -1121,11 +1149,14 @@ namespace MagFlow.EF.Migrations.CompanyDb
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid>("CreatedById")
+                    b.Property<Guid?>("CreatedById")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
+
+                    b.Property<int>("Kind")
+                        .HasColumnType("int");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -1134,6 +1165,10 @@ namespace MagFlow.EF.Migrations.CompanyDb
                     b.HasKey("Id");
 
                     b.HasIndex("CreatedById");
+
+                    b.HasIndex("Kind")
+                        .IsUnique()
+                        .HasFilter("[Kind] <> 0");
 
                     b.ToTable("OrderTypes");
                 });
@@ -2568,8 +2603,7 @@ namespace MagFlow.EF.Migrations.CompanyDb
                     b.HasOne("MagFlow.Domain.CompanyScope.Contractor", "Contractor")
                         .WithMany()
                         .HasForeignKey("ContractorId")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.HasOne("MagFlow.Domain.CompanyScope.Contractor", null)
                         .WithMany("Orders")
@@ -2587,6 +2621,16 @@ namespace MagFlow.EF.Migrations.CompanyDb
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
+                    b.HasOne("MagFlow.Domain.CompanyScope.Order", "OriginalOrder")
+                        .WithMany()
+                        .HasForeignKey("OriginalOrderId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.HasOne("MagFlow.Domain.CompanyScope.Warehouse", "PlannedWarehouse")
+                        .WithMany()
+                        .HasForeignKey("PlannedWarehouseId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
                     b.Navigation("ConfirmedBy");
 
                     b.Navigation("Contractor");
@@ -2594,6 +2638,10 @@ namespace MagFlow.EF.Migrations.CompanyDb
                     b.Navigation("CreatedBy");
 
                     b.Navigation("OrderType");
+
+                    b.Navigation("OriginalOrder");
+
+                    b.Navigation("PlannedWarehouse");
                 });
 
             modelBuilder.Entity("MagFlow.Domain.CompanyScope.OrderDelivery", b =>
@@ -2705,8 +2753,7 @@ namespace MagFlow.EF.Migrations.CompanyDb
                     b.HasOne("MagFlow.Shared.Models.Domain.CompanyScope.User", "CreatedBy")
                         .WithMany()
                         .HasForeignKey("CreatedById")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.Navigation("CreatedBy");
                 });

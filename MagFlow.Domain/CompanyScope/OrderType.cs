@@ -1,4 +1,4 @@
-﻿using MagFlow.Shared.Models;
+using MagFlow.Shared.Models;
 using MagFlow.Shared.Models.Domain.CompanyScope;
 using MagFlow.Shared.Models.Interfaces;
 using System;
@@ -21,10 +21,10 @@ namespace MagFlow.Domain.CompanyScope
         public string Name { get; set; }
         [Required]
         public Enums.ContractorType ContractorType { get; set; }
+        public OrderKind Kind { get; set; }
         [Required]
         public DateTime CreatedAt { get; set; }
-        [Required]
-        public Guid CreatedById { get; set; }
+        public Guid? CreatedById { get; set; }
         [Required]
         public bool IsActive { get; set; }
 

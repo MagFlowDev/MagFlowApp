@@ -1,12 +1,45 @@
-﻿@using MagFlow.BLL.Helpers
+@using MagFlow.BLL.Helpers
+@using MagFlow.BLL.Services.Interfaces
+@using MagFlow.Shared.Constants
 @using MagFlow.Shared.DTOs.CompanyScope
 @using MagFlow.Shared.Models
+@using MagFlow.Web.Components.Buttons
 @using MagFlow.Web.Components.DataGrid
+@using Microsoft.AspNetCore.Components.Authorization
 @using MudBlazor
 
-<MagFlowDataGrid T="OrderDTO" Items="Items" DataGridId="ORDERS_LIST" DisableFiltering="true">
+@inherits AuthComponentBase
+@inject IOrderService OrderService
+@inject NavigationManager Navigation
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+
+<MagFlowDataGrid @ref="_ordersDataGrid" T="OrderDTO" ServerData="ReloadOrders"
+                 DataGridId="@(Archived ? "ORDERS_ARCHIVE" : "ORDERS_LIST")" DisableFiltering="true"
+                 OnRowClicked="OpenOrder" MultiSelection="@(!Archived)"
+                 SelectedItemsChanged="@((HashSet<OrderDTO> _) => StateHasChanged())">
     <ToolBarContent>
-        <MudText Typo="Typo.h6">@Localizer[Langs.OrdersList]</MudText>
+        <MudText Typo="Typo.h6">@Localizer[Archived ? Langs.Archive : Langs.OrdersList]</MudText>
+        <MudSpacer />
+        @if (!Archived)
+        {
+            <AuthorizeView Policy="@Policies.Claims.ORDERS_DELETE">
+                <LoadingButton Loading="_deleting" Disabled="@(!CanDeleteSelection)" Variant="Variant.Filled"
+                               Color="Color.Error" StartIcon="@Icons.Material.Outlined.Delete" Class="mr-2"
+                               OnClick="DeleteSelectedOrders">@Localizer[Langs.Delete]</LoadingButton>
+            </AuthorizeView>
+            <AuthorizeView Policy="@Policies.Claims.ORDERS_ADD">
+                <MudMenu Label="@Localizer[Langs.AddOrder]" Color="Color.Primary" Variant="Variant.Filled"
+                         EndIcon="@Icons.Material.Filled.ArrowDropDown" Class="mr-2" Disabled="@(ActiveOrderTypes.Count == 0)">
+                    @foreach (var type in ActiveOrderTypes)
+                    {
+                        <MudMenuItem OnClick="@(() => OpenOrderWizard(type.Id))">@type.Kind.GetDisplayName(Localizer)</MudMenuItem>
+                    }
+                </MudMenu>
+            </AuthorizeView>
+        }
+        <MudIconButton Color="Color.Primary" OnClick="_ordersDataGrid.ReloadServerData" Class="mr-2"
+                       Icon="@Icons.Material.Outlined.Refresh" aria-label="@Localizer[Langs.Refresh]" />
     </ToolBarContent>
     <Columns>
         <MagFlowPropertyColumn T="OrderDTO" TProperty="string" TFilter="string"
@@ -14,7 +47,7 @@
                                MagFlowSortable="true" />
         <MagFlowPropertyColumn T="OrderDTO" TProperty="string?" TFilter="string"
                                Title="@Localizer[Langs.Contractor]" Property="order => order.ContractorName"
-                               MagFlowSortable="true" />
+                               Tag="@("Contractor.Name")" MagFlowSortable="true" />
         <MagFlowTemplateColumn T="OrderDTO" TFilter="Enums.EntityStatus" Title="@Localizer[Langs.Status]">
             <CellTemplate>
                 <MudChip T="string" Class="m-0" Size="Size.Small"
@@ -25,10 +58,14 @@
         </MagFlowTemplateColumn>
         <MagFlowPropertyColumn T="OrderDTO" TProperty="string?" TFilter="string"
                                Title="@Localizer[Langs.Type]" Property="order => order.OrderTypeName"
-                               MagFlowSortable="true" />
+                               Tag="@("OrderType.Name")" MagFlowSortable="true">
+            <CellTemplate>
+                @(context.Item.Kind == OrderKind.Unknown ? context.Item.OrderTypeName : context.Item.Kind.GetDisplayName(Localizer))
+            </CellTemplate>
+        </MagFlowPropertyColumn>
         <MagFlowPropertyColumn T="OrderDTO" TProperty="decimal?" TFilter="decimal"
                                Title="@Localizer[Langs.Value]" Property="order => order.Value"
-                               MagFlowSortable="true" />
+                               MagFlowSortable="false" />
         <MagFlowPropertyColumn T="OrderDTO" TProperty="DateTime?" TFilter="DateTime"
                                Title="@Localizer[Langs.CreationDate]" Property="order => order.CreatedAt"
                                MagFlowSortable="true">

@@ -10,6 +10,7 @@ Główne instrukcje znajdują się w [../AGENTS.md](../AGENTS.md).
 
 Dokumenty źródłowe użytkownika pozostają w dotychczasowych lokalizacjach.
 Analiza projektu jest w [docs/PROJECT_ANALYSIS.md](docs/PROJECT_ANALYSIS.md).
+Ustalenia dotyczące zamówień są w [docs/ORDERS_DESIGN.md](docs/ORDERS_DESIGN.md).
 Dokumenty AI rozróżniają potwierdzony stan kodu, wymagania i propozycje.
 Nie zawierają sekretów z konfiguracji i nie stanowią polecenia wdrażania zmian.
 

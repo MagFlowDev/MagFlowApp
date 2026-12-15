@@ -302,5 +302,41 @@ namespace MagFlow.Shared.Validators.Resources {
                 return ResourceManager.GetString("ZipCodeRequired", resourceCulture);
             }
         }
+
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Wybierz zamówienie pierwotne..
+        /// </summary>
+        public static string OriginalOrderRequired {
+            get {
+                return ResourceManager.GetString("OriginalOrderRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Podaj początek i koniec wynajmu..
+        /// </summary>
+        public static string OrderRentalDatesRequired {
+            get {
+                return ResourceManager.GetString("OrderRentalDatesRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Koniec wynajmu musi przypadać w dniu rozpoczęcia lub później..
+        /// </summary>
+        public static string OrderRentalDatesInvalid {
+            get {
+                return ResourceManager.GetString("OrderRentalDatesInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Sprawdź kolejność planowanych terminów..
+        /// </summary>
+        public static string OrderPlanDatesInvalid {
+            get {
+                return ResourceManager.GetString("OrderPlanDatesInvalid", resourceCulture);
+            }
+        }
     }
 }

@@ -2154,4 +2154,109 @@
   <data name="OrdersList" xml:space="preserve">
     <value>Orders list</value>
   </data>
+  <data name="AddOrder" xml:space="preserve">
+    <value>Add order</value>
+  </data>
+  <data name="AddPurchaseOrder" xml:space="preserve">
+    <value>Add purchase order</value>
+  </data>
+  <data name="AddSalesOrder" xml:space="preserve">
+    <value>Add sales order</value>
+  </data>
+  <data name="AddServiceOrder" xml:space="preserve">
+    <value>Add service order</value>
+  </data>
+  <data name="AddMixedOrder" xml:space="preserve">
+    <value>Add goods and service order</value>
+  </data>
+  <data name="AddInternalOrder" xml:space="preserve">
+    <value>Add internal order</value>
+  </data>
+  <data name="AddMaintenanceOrder" xml:space="preserve">
+    <value>Add maintenance order</value>
+  </data>
+  <data name="AddRentalOrder" xml:space="preserve">
+    <value>Add rental order</value>
+  </data>
+  <data name="AddComplaintOrder" xml:space="preserve">
+    <value>Add complaint order</value>
+  </data>
+  <data name="OrderKindPurchase" xml:space="preserve">
+    <value>Purchase</value>
+  </data>
+  <data name="OrderKindSale" xml:space="preserve">
+    <value>Sale</value>
+  </data>
+  <data name="OrderKindService" xml:space="preserve">
+    <value>Service</value>
+  </data>
+  <data name="OrderKindMixed" xml:space="preserve">
+    <value>Mixed</value>
+  </data>
+  <data name="OrderKindInternal" xml:space="preserve">
+    <value>Internal</value>
+  </data>
+  <data name="OrderKindMaintenance" xml:space="preserve">
+    <value>Maintenance</value>
+  </data>
+  <data name="OrderKindRental" xml:space="preserve">
+    <value>Rental</value>
+  </data>
+  <data name="OrderKindComplaint" xml:space="preserve">
+    <value>Complaint</value>
+  </data>
+  <data name="OrderStatusNew" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="OriginalOrder" xml:space="preserve">
+    <value>Original order</value>
+  </data>
+  <data name="OrderDate" xml:space="preserve">
+    <value>Order date</value>
+  </data>
+  <data name="OrderClientReference" xml:space="preserve">
+    <value>Customer reference</value>
+  </data>
+  <data name="OrderNotes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="OrderPurpose" xml:space="preserve">
+    <value>Order purpose</value>
+  </data>
+  <data name="OrderMaintenanceScope" xml:space="preserve">
+    <value>Fault description or maintenance scope</value>
+  </data>
+  <data name="OrderTargetWarehouse" xml:space="preserve">
+    <value>Destination warehouse</value>
+  </data>
+  <data name="OrderRentalFrom" xml:space="preserve">
+    <value>Rental start</value>
+  </data>
+  <data name="OrderRentalTo" xml:space="preserve">
+    <value>Rental end</value>
+  </data>
+  <data name="OrderPlannedReceiptDate" xml:space="preserve">
+    <value>Planned receipt date</value>
+  </data>
+  <data name="OrderPlannedMaterialDeliveryDate" xml:space="preserve">
+    <value>Planned arrival of customer material</value>
+  </data>
+  <data name="OrderPlannedIssueDate" xml:space="preserve">
+    <value>Planned issue date</value>
+  </data>
+  <data name="OrderTypeUnavailable" xml:space="preserve">
+    <value>The selected order type is unavailable.</value>
+  </data>
+  <data name="ArchiveOrdersPrompt" xml:space="preserve">
+    <value>Move the selected orders to the archive?</value>
+  </data>
+  <data name="OrderPlan" xml:space="preserve">
+    <value>Fulfillment plan</value>
+  </data>
+  <data name="OrderPlanOptional" xml:space="preserve">
+    <value>Optional</value>
+  </data>
+  <data name="Processes" xml:space="preserve">
+    <value>Processes</value>
+  </data>
 </root>

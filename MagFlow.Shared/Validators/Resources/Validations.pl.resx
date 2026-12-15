@@ -198,4 +198,16 @@
   <data name="OrderDateRequired" xml:space="preserve">
     <value>Wybierz datę zamówienia.</value>
   </data>
+  <data name="OriginalOrderRequired" xml:space="preserve">
+    <value>Wybierz zamówienie pierwotne.</value>
+  </data>
+  <data name="OrderRentalDatesRequired" xml:space="preserve">
+    <value>Podaj początek i koniec wynajmu.</value>
+  </data>
+  <data name="OrderRentalDatesInvalid" xml:space="preserve">
+    <value>Koniec wynajmu musi przypadać w dniu rozpoczęcia lub później.</value>
+  </data>
+  <data name="OrderPlanDatesInvalid" xml:space="preserve">
+    <value>Sprawdź kolejność planowanych terminów.</value>
+  </data>
 </root>

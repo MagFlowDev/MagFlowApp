@@ -1,0 +1,136 @@
+@page "/order/add/{OrderTypeId:int}"
+@using MagFlow.Shared.Constants
+@using MagFlow.Shared.DTOs.CompanyScope
+@using MagFlow.Shared.Models
+@using MagFlow.Shared.Models.FormModels
+@using MagFlow.Web.Components.Stepper
+@using MagFlow.Web.Components.Wizards
+@using Microsoft.AspNetCore.Authorization
+@using MudBlazor
+
+@layout MainLayout
+@inherits StepperWizardBase<OrderFormModel>
+@attribute [Authorize(Policy = Policies.Claims.ORDERS_READ)]
+@attribute [Authorize(Policy = Policies.Claims.ORDERS_ADD)]
+
+@if (_orderType is not null && _model is not null)
+{
+    <WizardTemplate EditContext="_context" Title="@Localizer[WizardTitle]">
+        <MagFlowStepper @key="_orderType.Id" @ref="_stepper"
+                        ActiveIndex="_step"
+                        ActiveIndexChanged="StepChanged"
+                        OnPreviewInteraction="OnPreviewInteraction"
+                        IsLoading="_loading"
+                        OnCancel="@(() => Cancel(_stepper))"
+                        OnReset="@(() => ResetForm(_stepper))"
+                        SaveText="@Localizer[Langs.AddOrder]"
+                        OnSave="Save">
+            <ChildContent>
+                <MagFlowStep Title="@Localizer[Langs.GeneralInformation]">
+                    @if (Kind.RequiresClient())
+                    {
+                        <MudSelect T="int?" Label="@Localizer[Langs.Contractor]" FullWidth="true" OuterClass="mt-0"
+                                   Variant="Variant.Outlined" @bind-Value="_model.GeneralInformation.ContractorId"
+                                   For="@(() => _model.GeneralInformation.ContractorId)">
+                            @foreach (var contractor in _contractors)
+                            {
+                                <MudSelectItem T="int?" Value="@((int?)contractor.Id)">@contractor.Name</MudSelectItem>
+                            }
+                        </MudSelect>
+                    }
+                    @if (Kind == OrderKind.Complaint)
+                    {
+                        <div class="w-100">
+                            <MudAutocomplete T="OrderLookupOption" Label="@Localizer[Langs.OriginalOrder]"
+                                             FullWidth="true" Variant="Variant.Outlined" SearchFunc="SearchOriginalOrders"
+                                             ToStringFunc="@(option => option?.Name ?? string.Empty)" Clearable="true"
+                                             Value="_originalOrder" ValueChanged="SetOriginalOrder" />
+                            <ValidationMessage For="@(() => _model.GeneralInformation.OriginalOrderId)" />
+                        </div>
+                    }
+                    <MudDatePicker Label="@Localizer[Langs.OrderDate]" @bind-Date="_model.GeneralInformation.OrderDate"
+                                   For="@(() => _model.GeneralInformation.OrderDate)" Variant="Variant.Outlined"
+                                   Class="w-100 mt-0" />
+                    @if (Kind.RequiresClient())
+                    {
+                        <MudTextField Label="@Localizer[Langs.OrderClientReference]" Variant="Variant.Outlined"
+                                      @bind-Value="_model.GeneralInformation.ClientOrderNumber"
+                                      For="@(() => _model.GeneralInformation.ClientOrderNumber)" Class="w-100 mt-0" />
+                    }
+                    <MudTextField Label="@Localizer[NoteLabel]" Lines="2" Variant="Variant.Outlined"
+                                  @bind-Value="_model.GeneralInformation.Note"
+                                  For="@(() => _model.GeneralInformation.Note)" Class="w-100 mt-0" />
+                    @if (Kind is OrderKind.Internal or OrderKind.Maintenance)
+                    {
+                        <MudDatePicker Label="@Localizer[Langs.OrderDueDate]" Variant="Variant.Outlined"
+                                       @bind-Date="_model.GeneralInformation.CompletionDate"
+                                       For="@(() => _model.GeneralInformation.CompletionDate)"
+                                       MinDate="_model.GeneralInformation.OrderDate" Clearable="true" Class="w-100 mt-0" />
+                    }
+                    @if (Kind == OrderKind.Internal)
+                    {
+                        <MudSelect T="int?" Label="@Localizer[Langs.OrderTargetWarehouse]" FullWidth="true" OuterClass="mt-0"
+                                   Variant="Variant.Outlined" Clearable="true" @bind-Value="_model.GeneralInformation.PlannedWarehouseId"
+                                   For="@(() => _model.GeneralInformation.PlannedWarehouseId)">
+                            @foreach (var warehouse in _warehouses)
+                            {
+                                <MudSelectItem T="int?" Value="@((int?)warehouse.Id)">@warehouse.Name</MudSelectItem>
+                            }
+                        </MudSelect>
+                    }
+                    @if (Kind == OrderKind.Rental)
+                    {
+                        <MudDatePicker Label="@Localizer[Langs.OrderRentalFrom]" Variant="Variant.Outlined"
+                                       @bind-Date="_model.GeneralInformation.RentalFrom"
+                                       For="@(() => _model.GeneralInformation.RentalFrom)" Class="w-100 mt-0" />
+                        <MudDatePicker Label="@Localizer[Langs.OrderRentalTo]" Variant="Variant.Outlined"
+                                       @bind-Date="_model.GeneralInformation.RentalTo"
+                                       For="@(() => _model.GeneralInformation.RentalTo)"
+                                       MinDate="_model.GeneralInformation.RentalFrom" Class="w-100 mt-0" />
+                    }
+                </MagFlowStep>
+                @if (HasPlanStep)
+                {
+                    <MagFlowStep Title="@Localizer[Langs.OrderPlan]" SecondaryText="@Localizer[Langs.OrderPlanOptional]">
+                        @if (Kind == OrderKind.Purchase)
+                        {
+                            <MudDatePicker Label="@Localizer[Langs.OrderPlannedReceiptDate]" Variant="Variant.Outlined"
+                                           @bind-Date="_model.Plan.ReceiptDate" For="@(() => _model.Plan.ReceiptDate)"
+                                           MinDate="_model.GeneralInformation.OrderDate" Clearable="true" Class="w-100 mt-0" />
+                            <MudSelect T="int?" Label="@Localizer[Langs.OrderTargetWarehouse]" FullWidth="true" OuterClass="mt-0"
+                                       Variant="Variant.Outlined" Clearable="true" @bind-Value="_model.Plan.WarehouseId"
+                                       For="@(() => _model.Plan.WarehouseId)">
+                                @foreach (var warehouse in _warehouses)
+                                {
+                                    <MudSelectItem T="int?" Value="@((int?)warehouse.Id)">@warehouse.Name</MudSelectItem>
+                                }
+                            </MudSelect>
+                        }
+                        @if (Kind == OrderKind.Service)
+                        {
+                            <MudDatePicker Label="@Localizer[Langs.OrderPlannedMaterialDeliveryDate]" Variant="Variant.Outlined"
+                                           @bind-Date="_model.Plan.MaterialDeliveryDate" For="@(() => _model.Plan.MaterialDeliveryDate)"
+                                           MinDate="_model.GeneralInformation.OrderDate" Clearable="true" Class="w-100 mt-0" />
+                        }
+                        @if (Kind.HasCompletionDate())
+                        {
+                            <MudDatePicker Label="@Localizer[Kind == OrderKind.Sale ? Langs.OrderPlannedIssueDate : Langs.OrderDueDate]"
+                                           Variant="Variant.Outlined" @bind-Date="_model.Plan.CompletionDate"
+                                           For="@(() => _model.Plan.CompletionDate)"
+                                           MinDate="@(_model.Plan.MaterialDeliveryDate ?? _model.GeneralInformation.OrderDate)"
+                                           Clearable="true" Class="w-100 mt-0" />
+                        }
+                    </MagFlowStep>
+                }
+            </ChildContent>
+        </MagFlowStepper>
+    </WizardTemplate>
+}
+else if (_typeUnavailable)
+{
+    <MudAlert Severity="Severity.Warning">@Localizer[Langs.OrderTypeUnavailable]</MudAlert>
+}
+else
+{
+    <MudProgressCircular Indeterminate="true" Color="Color.Primary" />
+}

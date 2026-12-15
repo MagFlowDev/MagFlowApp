@@ -1,14 +1,18 @@
-﻿using MagFlow.Domain.CompanyScope;
+using MagFlow.Domain.CompanyScope;
 using MagFlow.EF;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using MagFlow.Shared.DTOs.CompanyScope;
+using MagFlow.Shared.Models;
 
 namespace MagFlow.DAL.Repositories.CompanyScope.Interfaces
 {
     public interface IOrderRepository : IRepository<Order, CompanyDbContext>
     {
+        Task<IReadOnlyList<OrderTypeOption>> GetActiveOrderTypes();
+        Task<IReadOnlyList<OrderLookupOption>> GetOrderContractors();
+        Task<IReadOnlyList<OrderLookupOption>> GetOrderWarehouses();
+        Task<IReadOnlyList<OrderLookupOption>> SearchOriginalOrders(string? search, CancellationToken cancellationToken);
+        Task<bool> IsOrderContractorAvailable(int id);
+        Task<bool> IsOrderWarehouseAvailable(int id);
+        Task<Enums.Result> ArchiveNewOrders(IReadOnlyCollection<int> ids);
     }
 }
