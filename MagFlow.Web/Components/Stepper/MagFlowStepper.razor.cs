@@ -1,4 +1,4 @@
-﻿using MagFlow.Web.Components.Buttons;
+using MagFlow.Web.Components.Buttons;
 using MagFlow.Web.Resources;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Rendering;
@@ -15,6 +15,7 @@ namespace MagFlow.Web.Components.Stepper
         [Parameter] public EventCallback OnReset { get; set; }
         [Parameter] public EventCallback OnSave { get; set; }
         [Parameter] public bool IsLoading { get; set; }
+        [Parameter] public string? SaveText { get; set; }
 
         [Inject] protected IJSRuntime JS { get; set; } = null!;
         [Inject] protected IStringLocalizer<Langs> Localizer { get; set; } = null!;
@@ -65,7 +66,7 @@ namespace MagFlow.Web.Components.Stepper
                     builder.AddAttribute(seq++, "Color", Color.Primary);
                     builder.AddAttribute(seq++, "Loading", IsLoading);
                     builder.AddAttribute(seq++, "OnClick", EventCallback.Factory.Create<Microsoft.AspNetCore.Components.Web.MouseEventArgs>(this, () => OnSave.InvokeAsync()));
-                    builder.AddAttribute(seq++, "ChildContent", (RenderFragment)((b) => b.AddContent(seq++, Localizer != null ? Localizer[Langs.Save] : string.Empty)));
+                    builder.AddAttribute(seq++, "ChildContent", (RenderFragment)((b) => b.AddContent(seq++, SaveText ?? (Localizer != null ? Localizer[Langs.Save].Value : string.Empty))));
                     builder.CloseComponent();
                 }
                 else

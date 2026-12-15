@@ -1,4 +1,4 @@
-﻿using MagFlow.Domain.CompanyScope;
+using MagFlow.Domain.CompanyScope;
 using MagFlow.Shared.Models.Domain.CompanyScope;
 using MagFlow.Shared.Models.Interfaces;
 using MagFlow.Shared.Models.Settings;
@@ -159,6 +159,9 @@ namespace MagFlow.EF
             builder.Entity<MachineFunctionParameter>().HasOne(x => x.FunctionParameter).WithMany().OnDelete(DeleteBehavior.NoAction);
             builder.Entity<MachineFunctionProduct>().HasOne(x => x.MachineModelFunction).WithMany().OnDelete(DeleteBehavior.NoAction);
             builder.Entity<Machine>().HasOne(x => x.MachineModel).WithMany().OnDelete(DeleteBehavior.NoAction);
+            builder.Entity<OrderType>().HasIndex(type => type.Kind).IsUnique().HasFilter("[Kind] <> 0");
+            builder.Entity<Order>().HasOne(x => x.OriginalOrder).WithMany().OnDelete(DeleteBehavior.NoAction);
+            builder.Entity<Order>().HasOne(x => x.PlannedWarehouse).WithMany().OnDelete(DeleteBehavior.NoAction);
             builder.Entity<Order>().HasOne(x => x.OrderType).WithMany().OnDelete(DeleteBehavior.NoAction);
             builder.Entity<Order>().HasOne(x => x.Contractor).WithMany().OnDelete(DeleteBehavior.NoAction);
             builder.Entity<OrderDelivery>().HasOne(x => x.Order).WithMany().OnDelete(DeleteBehavior.NoAction);
@@ -294,6 +297,11 @@ namespace MagFlow.EF
                     entry.State = EntityState.Unchanged;
                     entry.Property(nameof(ICodeEntity.Code)).CurrentValue = generatedCode;
                     entry.Property(nameof(ICodeEntity.Code)).IsModified = true;
+                    if (entry.Entity is Order order && string.IsNullOrWhiteSpace(order.OrderNumber))
+                    {
+                        order.OrderNumber = generatedCode;
+                        entry.Property(nameof(Order.OrderNumber)).IsModified = true;
+                    }
                 }
 
                 await base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);

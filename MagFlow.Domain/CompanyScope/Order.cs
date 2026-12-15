@@ -1,4 +1,4 @@
-﻿using MagFlow.Shared.Models;
+using MagFlow.Shared.Models;
 using MagFlow.Shared.Models.Domain.CompanyScope;
 using MagFlow.Shared.Models.Interfaces;
 using System;
@@ -11,14 +11,20 @@ using System.Threading.Tasks;
 
 namespace MagFlow.Domain.CompanyScope
 {
-    public class Order : StatusEntity, ICodeEntity, IBaseEntity
+    public class Order : StatusEntity, ICodeEntity, IBaseEntity, ISoftDeletable
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public override int Id { get; set; }
         public string Code { get; private set; }
-        [Required]
-        public int ContractorId { get; set; }
+        public int? ContractorId { get; set; }
+        public int? OriginalOrderId { get; set; }
+        public int? PlannedWarehouseId { get; set; }
+        public DateTime? PlannedCompletionDate { get; set; }
+        public DateTime? PlannedReceiptDate { get; set; }
+        public DateTime? PlannedMaterialDeliveryDate { get; set; }
+        public DateTime? RentalFrom { get; set; }
+        public DateTime? RentalTo { get; set; }
         [Required]
         public int OrderTypeId { get; set; }
         [Required]
@@ -30,12 +36,17 @@ namespace MagFlow.Domain.CompanyScope
         public DateTime CreatedAt { get; set; }
         [Required]
         public Guid CreatedById { get; set; }
+        public DateTime? RemovedAt { get; set; }
         public DateTime? ConfirmedAt { get; set; }
         public Guid? ConfirmedById { get; set; }
         public string? Note { get; set; }
 
         [ForeignKey(nameof(ContractorId))]
         public Contractor? Contractor { get; set; }
+        [ForeignKey(nameof(OriginalOrderId))]
+        public Order? OriginalOrder { get; set; }
+        [ForeignKey(nameof(PlannedWarehouseId))]
+        public Warehouse? PlannedWarehouse { get; set; }
         [ForeignKey(nameof(OrderTypeId))]
         public OrderType? OrderType { get; set; }
         [ForeignKey(nameof(CreatedById))]
@@ -55,6 +66,7 @@ namespace MagFlow.Domain.CompanyScope
         {
             Enums.EntityStatus.Unknown,
             Enums.EntityStatus.Active,
+            Enums.EntityStatus.New,
             Enums.EntityStatus.Deleted,
         };
 

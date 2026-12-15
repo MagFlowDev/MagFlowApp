@@ -205,6 +205,15 @@ namespace MagFlow.Web.Resources {
         }
         
         /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Dodaj zamówienie reklamacyjne.
+        /// </summary>
+        public static string AddComplaintOrder {
+            get {
+                return ResourceManager.GetString("AddComplaintOrder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Dodaj komponenty.
         /// </summary>
         public static string AddComponents {
@@ -221,7 +230,7 @@ namespace MagFlow.Web.Resources {
                 return ResourceManager.GetString("AddContact", resourceCulture);
             }
         }
-
+        
         /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Dodaj kontrahenta.
         /// </summary>
@@ -246,6 +255,15 @@ namespace MagFlow.Web.Resources {
         public static string Adding {
             get {
                 return ResourceManager.GetString("Adding", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Dodaj zamówienie wewnętrzne.
+        /// </summary>
+        public static string AddInternalOrder {
+            get {
+                return ResourceManager.GetString("AddInternalOrder", resourceCulture);
             }
         }
         
@@ -277,11 +295,38 @@ namespace MagFlow.Web.Resources {
         }
         
         /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Dodaj zamówienie serwisowe.
+        /// </summary>
+        public static string AddMaintenanceOrder {
+            get {
+                return ResourceManager.GetString("AddMaintenanceOrder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Dodaj miarę.
         /// </summary>
         public static string AddMeasurement {
             get {
                 return ResourceManager.GetString("AddMeasurement", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Dodaj zamówienie mieszane.
+        /// </summary>
+        public static string AddMixedOrder {
+            get {
+                return ResourceManager.GetString("AddMixedOrder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Dodaj zamówienie.
+        /// </summary>
+        public static string AddOrder {
+            get {
+                return ResourceManager.GetString("AddOrder", resourceCulture);
             }
         }
         
@@ -322,11 +367,29 @@ namespace MagFlow.Web.Resources {
         }
         
         /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Dodaj zamówienie zakupu.
+        /// </summary>
+        public static string AddPurchaseOrder {
+            get {
+                return ResourceManager.GetString("AddPurchaseOrder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Dodaj gotowy produkt.
         /// </summary>
         public static string AddReadyProduct {
             get {
                 return ResourceManager.GetString("AddReadyProduct", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Dodaj zamówienie wynajmu.
+        /// </summary>
+        public static string AddRentalOrder {
+            get {
+                return ResourceManager.GetString("AddRentalOrder", resourceCulture);
             }
         }
         
@@ -349,11 +412,29 @@ namespace MagFlow.Web.Resources {
         }
         
         /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Dodaj zamówienie sprzedaży.
+        /// </summary>
+        public static string AddSalesOrder {
+            get {
+                return ResourceManager.GetString("AddSalesOrder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Dodaj sektor.
         /// </summary>
         public static string AddSector {
             get {
                 return ResourceManager.GetString("AddSector", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Dodaj zamówienie usługi.
+        /// </summary>
+        public static string AddServiceOrder {
+            get {
+                return ResourceManager.GetString("AddServiceOrder", resourceCulture);
             }
         }
         
@@ -444,6 +525,15 @@ namespace MagFlow.Web.Resources {
         public static string Archive {
             get {
                 return ResourceManager.GetString("Archive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Czy przenieść wybrane zamówienia do archiwum?.
+        /// </summary>
+        public static string ArchiveOrdersPrompt {
+            get {
+                return ResourceManager.GetString("ArchiveOrdersPrompt", resourceCulture);
             }
         }
         
@@ -1283,7 +1373,7 @@ namespace MagFlow.Web.Resources {
                 return ResourceManager.GetString("DeleteContactPrompt", resourceCulture);
             }
         }
-
+        
         /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Potwierdź usunięcie kontrahenta.
         /// </summary>
@@ -1643,7 +1733,7 @@ namespace MagFlow.Web.Resources {
                 return ResourceManager.GetString("DeliveriesHistory", resourceCulture);
             }
         }
-
+        
         /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Jednostka pochodna.
         /// </summary>
@@ -1742,7 +1832,7 @@ namespace MagFlow.Web.Resources {
                 return ResourceManager.GetString("DocumentDate", resourceCulture);
             }
         }
-
+        
         /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Numer dokumentu.
         /// </summary>
@@ -1751,7 +1841,7 @@ namespace MagFlow.Web.Resources {
                 return ResourceManager.GetString("DocumentNumber", resourceCulture);
             }
         }
-
+        
         /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Dokumenty.
         /// </summary>
@@ -1769,7 +1859,7 @@ namespace MagFlow.Web.Resources {
                 return ResourceManager.GetString("DocumentsHistory", resourceCulture);
             }
         }
-
+        
         /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Dokumenty.
         /// </summary>
@@ -1832,7 +1922,7 @@ namespace MagFlow.Web.Resources {
                 return ResourceManager.GetString("EditContact", resourceCulture);
             }
         }
-
+        
         /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Edytuj przelicznik.
         /// </summary>
@@ -3427,6 +3517,24 @@ namespace MagFlow.Web.Resources {
         }
         
         /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Numer klienta.
+        /// </summary>
+        public static string OrderClientReference {
+            get {
+                return ResourceManager.GetString("OrderClientReference", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Data zlecenia.
+        /// </summary>
+        public static string OrderDate {
+            get {
+                return ResourceManager.GetString("OrderDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Termin realizacji.
         /// </summary>
         public static string OrderDueDate {
@@ -3434,7 +3542,97 @@ namespace MagFlow.Web.Resources {
                 return ResourceManager.GetString("OrderDueDate", resourceCulture);
             }
         }
-
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Reklamacja.
+        /// </summary>
+        public static string OrderKindComplaint {
+            get {
+                return ResourceManager.GetString("OrderKindComplaint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Wewnętrzne.
+        /// </summary>
+        public static string OrderKindInternal {
+            get {
+                return ResourceManager.GetString("OrderKindInternal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Serwis.
+        /// </summary>
+        public static string OrderKindMaintenance {
+            get {
+                return ResourceManager.GetString("OrderKindMaintenance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Mieszane.
+        /// </summary>
+        public static string OrderKindMixed {
+            get {
+                return ResourceManager.GetString("OrderKindMixed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Zakup.
+        /// </summary>
+        public static string OrderKindPurchase {
+            get {
+                return ResourceManager.GetString("OrderKindPurchase", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Wynajem.
+        /// </summary>
+        public static string OrderKindRental {
+            get {
+                return ResourceManager.GetString("OrderKindRental", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Sprzedaż.
+        /// </summary>
+        public static string OrderKindSale {
+            get {
+                return ResourceManager.GetString("OrderKindSale", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Usługa.
+        /// </summary>
+        public static string OrderKindService {
+            get {
+                return ResourceManager.GetString("OrderKindService", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Opis usterki lub zakres serwisu.
+        /// </summary>
+        public static string OrderMaintenanceScope {
+            get {
+                return ResourceManager.GetString("OrderMaintenanceScope", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Uwagi.
+        /// </summary>
+        public static string OrderNotes {
+            get {
+                return ResourceManager.GetString("OrderNotes", resourceCulture);
+            }
+        }
+        
         /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Numer zamówienia.
         /// </summary>
@@ -3443,7 +3641,79 @@ namespace MagFlow.Web.Resources {
                 return ResourceManager.GetString("OrderNumber", resourceCulture);
             }
         }
-
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Plan realizacji.
+        /// </summary>
+        public static string OrderPlan {
+            get {
+                return ResourceManager.GetString("OrderPlan", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Planowana data wydania.
+        /// </summary>
+        public static string OrderPlannedIssueDate {
+            get {
+                return ResourceManager.GetString("OrderPlannedIssueDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Planowana data dostarczenia materiału klienta.
+        /// </summary>
+        public static string OrderPlannedMaterialDeliveryDate {
+            get {
+                return ResourceManager.GetString("OrderPlannedMaterialDeliveryDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Planowana data przyjęcia.
+        /// </summary>
+        public static string OrderPlannedReceiptDate {
+            get {
+                return ResourceManager.GetString("OrderPlannedReceiptDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Opcjonalny.
+        /// </summary>
+        public static string OrderPlanOptional {
+            get {
+                return ResourceManager.GetString("OrderPlanOptional", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Cel zamówienia.
+        /// </summary>
+        public static string OrderPurpose {
+            get {
+                return ResourceManager.GetString("OrderPurpose", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Początek wynajmu.
+        /// </summary>
+        public static string OrderRentalFrom {
+            get {
+                return ResourceManager.GetString("OrderRentalFrom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Koniec wynajmu.
+        /// </summary>
+        public static string OrderRentalTo {
+            get {
+                return ResourceManager.GetString("OrderRentalTo", resourceCulture);
+            }
+        }
+        
         /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Zamówienia.
         /// </summary>
@@ -3461,7 +3731,16 @@ namespace MagFlow.Web.Resources {
                 return ResourceManager.GetString("OrdersHistory", resourceCulture);
             }
         }
-
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Lista zamówień.
+        /// </summary>
+        public static string OrdersList {
+            get {
+                return ResourceManager.GetString("OrdersList", resourceCulture);
+            }
+        }
+        
         /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Zamówienia.
         /// </summary>
@@ -3477,6 +3756,42 @@ namespace MagFlow.Web.Resources {
         public static string OrdersModuleDescription {
             get {
                 return ResourceManager.GetString("OrdersModuleDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Nowe.
+        /// </summary>
+        public static string OrderStatusNew {
+            get {
+                return ResourceManager.GetString("OrderStatusNew", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Magazyn docelowy.
+        /// </summary>
+        public static string OrderTargetWarehouse {
+            get {
+                return ResourceManager.GetString("OrderTargetWarehouse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Wybrany typ zamówienia jest niedostępny..
+        /// </summary>
+        public static string OrderTypeUnavailable {
+            get {
+                return ResourceManager.GetString("OrderTypeUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Zamówienie pierwotne.
+        /// </summary>
+        public static string OriginalOrder {
+            get {
+                return ResourceManager.GetString("OriginalOrder", resourceCulture);
             }
         }
         
@@ -3648,6 +3963,15 @@ namespace MagFlow.Web.Resources {
         public static string PrivacyPolicy1 {
             get {
                 return ResourceManager.GetString("PrivacyPolicy1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Procesy.
+        /// </summary>
+        public static string Processes {
+            get {
+                return ResourceManager.GetString("Processes", resourceCulture);
             }
         }
         

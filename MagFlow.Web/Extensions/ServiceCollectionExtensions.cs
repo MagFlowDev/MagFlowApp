@@ -208,6 +208,7 @@ namespace MagFlow.Web.Extensions
             services.AddScoped<IItemService, ItemService>();
             services.AddScoped<IProductService, ProductService>();
             services.AddScoped<IWarehouseService, WarehouseService>();
+            services.AddScoped<IOrderService, OrderService>();
             services.AddScoped<IContractorService, ContractorService>();
             services.AddScoped<IStockMovementService, StockMovementService>();
 
@@ -231,11 +232,13 @@ namespace MagFlow.Web.Extensions
             // Company scope
             services.AddScoped<ItemService>();
             services.AddScoped<ProductService>();
+            services.AddScoped<OrderService>();
             services.AddScoped<WarehouseService>();
             services.AddScoped<ContractorService>();
             services.AddScoped<StockMovementService>();
             services.AddScoped<IItemService>(sp => sp.GetRequiredService<ItemService>().WithProxy<IItemService>(sp));
             services.AddScoped<IProductService>(sp => sp.GetRequiredService<ProductService>().WithProxy<IProductService>(sp));
+            services.AddScoped<IOrderService>(sp => sp.GetRequiredService<OrderService>().WithProxy<IOrderService>(sp));
             services.AddScoped<IWarehouseService>(sp => sp.GetRequiredService<WarehouseService>().WithProxy<IWarehouseService>(sp));
             services.AddScoped<IContractorService>(sp => sp.GetRequiredService<ContractorService>().WithProxy<IContractorService>(sp));
             services.AddScoped<IStockMovementService>(sp => sp.GetRequiredService<StockMovementService>().WithProxy<IStockMovementService>(sp));

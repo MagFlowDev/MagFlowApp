@@ -1,4 +1,4 @@
-﻿using MagFlow.Domain.CompanyScope;
+using MagFlow.Domain.CompanyScope;
 using MagFlow.Shared.DTOs.CompanyScope;
 using Microsoft.AspNetCore.Identity;
 using System;
@@ -36,6 +36,8 @@ namespace MagFlow.BLL.Mappers.Domain.CompanyScope
                         return (TDTO)(object)ContractorMapper.ToDTO((Contractor)(object)entity);
                     case nameof(StockMovement):
                         return (TDTO)(object)StockMovementMapper.ToDTO((StockMovement)(object)entity);
+                    case nameof(Order):
+                        return (TDTO)(object)OrderMapper.ToDTO((Order)(object)entity);
                     case nameof(Stocktake):
                         return (TDTO)(object)StocktakeMapper.ToDTO((Stocktake)(object)entity);
                     default:

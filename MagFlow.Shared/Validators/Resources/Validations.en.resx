@@ -186,4 +186,28 @@
   <data name="UnitsMustVary" xml:space="preserve">
     <value>Units must vary.</value>
   </data>
+  <data name="OrderInformationRequired" xml:space="preserve">
+    <value>Enter the order details.</value>
+  </data>
+  <data name="OrderNumberRequired" xml:space="preserve">
+    <value>Enter the order number.</value>
+  </data>
+  <data name="ContractorRequired" xml:space="preserve">
+    <value>Select a contractor.</value>
+  </data>
+  <data name="OrderDateRequired" xml:space="preserve">
+    <value>Select the order date.</value>
+  </data>
+  <data name="OriginalOrderRequired" xml:space="preserve">
+    <value>Select the original order.</value>
+  </data>
+  <data name="OrderRentalDatesRequired" xml:space="preserve">
+    <value>Enter the rental start and end dates.</value>
+  </data>
+  <data name="OrderRentalDatesInvalid" xml:space="preserve">
+    <value>The rental end must be on or after the rental start.</value>
+  </data>
+  <data name="OrderPlanDatesInvalid" xml:space="preserve">
+    <value>Check the order of the planned dates.</value>
+  </data>
 </root>

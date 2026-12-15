@@ -2152,4 +2152,112 @@ i uprawnieniami użytkowników</value>
   <data name="EditContact" xml:space="preserve">
     <value>Edytuj kontakt</value>
   </data>
+  <data name="OrdersList" xml:space="preserve">
+    <value>Lista zamówień</value>
+  </data>
+  <data name="AddOrder" xml:space="preserve">
+    <value>Dodaj zamówienie</value>
+  </data>
+  <data name="AddPurchaseOrder" xml:space="preserve">
+    <value>Dodaj zamówienie zakupu</value>
+  </data>
+  <data name="AddSalesOrder" xml:space="preserve">
+    <value>Dodaj zamówienie sprzedaży</value>
+  </data>
+  <data name="AddServiceOrder" xml:space="preserve">
+    <value>Dodaj zamówienie usługi</value>
+  </data>
+  <data name="AddMixedOrder" xml:space="preserve">
+    <value>Dodaj zamówienie mieszane</value>
+  </data>
+  <data name="AddInternalOrder" xml:space="preserve">
+    <value>Dodaj zamówienie wewnętrzne</value>
+  </data>
+  <data name="AddMaintenanceOrder" xml:space="preserve">
+    <value>Dodaj zamówienie serwisowe</value>
+  </data>
+  <data name="AddRentalOrder" xml:space="preserve">
+    <value>Dodaj zamówienie wynajmu</value>
+  </data>
+  <data name="AddComplaintOrder" xml:space="preserve">
+    <value>Dodaj zamówienie reklamacyjne</value>
+  </data>
+  <data name="OrderKindPurchase" xml:space="preserve">
+    <value>Zakup</value>
+  </data>
+  <data name="OrderKindSale" xml:space="preserve">
+    <value>Sprzedaż</value>
+  </data>
+  <data name="OrderKindService" xml:space="preserve">
+    <value>Usługa</value>
+  </data>
+  <data name="OrderKindMixed" xml:space="preserve">
+    <value>Mieszane</value>
+  </data>
+  <data name="OrderKindInternal" xml:space="preserve">
+    <value>Wewnętrzne</value>
+  </data>
+  <data name="OrderKindMaintenance" xml:space="preserve">
+    <value>Serwis</value>
+  </data>
+  <data name="OrderKindRental" xml:space="preserve">
+    <value>Wynajem</value>
+  </data>
+  <data name="OrderKindComplaint" xml:space="preserve">
+    <value>Reklamacja</value>
+  </data>
+  <data name="OrderStatusNew" xml:space="preserve">
+    <value>Nowe</value>
+  </data>
+  <data name="OriginalOrder" xml:space="preserve">
+    <value>Zamówienie pierwotne</value>
+  </data>
+  <data name="OrderDate" xml:space="preserve">
+    <value>Data zlecenia</value>
+  </data>
+  <data name="OrderClientReference" xml:space="preserve">
+    <value>Numer klienta</value>
+  </data>
+  <data name="OrderNotes" xml:space="preserve">
+    <value>Uwagi</value>
+  </data>
+  <data name="OrderPurpose" xml:space="preserve">
+    <value>Cel zamówienia</value>
+  </data>
+  <data name="OrderMaintenanceScope" xml:space="preserve">
+    <value>Opis usterki lub zakres serwisu</value>
+  </data>
+  <data name="OrderTargetWarehouse" xml:space="preserve">
+    <value>Magazyn docelowy</value>
+  </data>
+  <data name="OrderRentalFrom" xml:space="preserve">
+    <value>Początek wynajmu</value>
+  </data>
+  <data name="OrderRentalTo" xml:space="preserve">
+    <value>Koniec wynajmu</value>
+  </data>
+  <data name="OrderPlannedReceiptDate" xml:space="preserve">
+    <value>Planowana data przyjęcia</value>
+  </data>
+  <data name="OrderPlannedMaterialDeliveryDate" xml:space="preserve">
+    <value>Planowana data dostarczenia materiału klienta</value>
+  </data>
+  <data name="OrderPlannedIssueDate" xml:space="preserve">
+    <value>Planowana data wydania</value>
+  </data>
+  <data name="OrderTypeUnavailable" xml:space="preserve">
+    <value>Wybrany typ zamówienia jest niedostępny.</value>
+  </data>
+  <data name="ArchiveOrdersPrompt" xml:space="preserve">
+    <value>Czy przenieść wybrane zamówienia do archiwum?</value>
+  </data>
+  <data name="OrderPlan" xml:space="preserve">
+    <value>Plan realizacji</value>
+  </data>
+  <data name="OrderPlanOptional" xml:space="preserve">
+    <value>Opcjonalny</value>
+  </data>
+  <data name="Processes" xml:space="preserve">
+    <value>Procesy</value>
+  </data>
 </root>

@@ -1,8 +1,8 @@
-﻿@using MudBlazor
+@using MudBlazor
 
 @inherits MudComponentBase
 
-<MudStep Title="@Title" Style="min-height: 0; height: 100%">
+<MudStep Title="@Title" SecondaryText="@SecondaryText" Style="min-height: 0; height: 100%">
     <div class="d-flex flex-column align-items-center pt-3"
          style="overflow-y: auto; flex-grow: 1; min-height: 0;">
 
@@ -18,6 +18,9 @@
 @code {
     [Parameter]
     public string Title { get; set; }
+
+    [Parameter]
+    public string? SecondaryText { get; set; }
 
     [Parameter]
     public int MaxWidth { get; set; } = 550;
