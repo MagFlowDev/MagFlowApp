@@ -1,0 +1,104 @@
+.order-workspace {
+    container: order-workspace / inline-size;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    box-sizing: border-box;
+    width: 100%;
+    padding-block: 24px;
+    padding-inline: 16px;
+}
+
+.order-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    flex-shrink: 0;
+    overflow-wrap: anywhere;
+}
+
+.order-summary ::deep .summary-card {
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .07);
+}
+
+.summary-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.summary-heading ::deep .mud-typography {
+    font-weight: 400;
+}
+
+.contractor-details {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: .875rem;
+}
+
+.summary-fields {
+    display: grid;
+    grid-template-columns: fit-content(60%) minmax(0, 1fr);
+    gap: 6px 32px;
+    margin: 0;
+    font-size: .875rem;
+}
+
+.summary-fields dt {
+    color: var(--mud-palette-text-primary);
+    font-weight: 400;
+}
+
+.summary-fields dd {
+    margin: 0;
+    white-space: pre-line;
+}
+
+.summary-fields .full-width {
+    grid-column: 1 / -1;
+    margin-left: 0;
+}
+
+.totals {
+    grid-template-columns: 1fr auto;
+    column-gap: 0;
+}
+
+.totals dd {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+}
+
+.totals .gross {
+    margin-top: 4px;
+    padding-top: 8px;
+    border-top: 1px solid var(--mud-palette-divider);
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.order-table-region {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 12rem;
+    overflow: hidden;
+}
+
+.order-table-region ::deep .order-item-note {
+    min-width: 8rem;
+    max-width: 18rem;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+@container order-workspace (max-width: 43rem) {
+    .order-summary {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

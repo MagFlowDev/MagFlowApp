@@ -27,6 +27,9 @@ namespace MagFlow.Web.Components.DataGrid
         [Parameter]
         public bool DisableFiltering { get; set; } = false;
 
+        [Parameter]
+        public bool ShowPager { get; set; } = true;
+
         private T? _selectedItem;
         public T? SelectedItem
         {
@@ -68,7 +71,7 @@ namespace MagFlow.Web.Components.DataGrid
             RowClick = EventCallback.Factory.Create<DataGridRowClickEventArgs<T>>(this, OnRowClick);
             RowClassFunc = SelectedRowClassFunc;
 
-            if (PagerContent == null)
+            if (ShowPager && PagerContent == null)
             {
                 PagerContent = builder =>
                 {

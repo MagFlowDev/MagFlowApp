@@ -11,28 +11,48 @@ namespace MagFlow.Web.Pages.Modules.Orders.Order
     {
         private OrderDTO? _order;
         private string? _loadedOrderId;
+        private int _loadVersion;
+        private IReadOnlyList<OrderProgressStep> _progress = [];
+        private bool _loadingOrder;
 
         private SectionsEnums.OrderDetailsSection _currentSection = SectionsEnums.OrderDetailsSection.GeneralInformation;
         private bool _isMenuOpened = false;
 
-        bool _loadingChangeStatus = false;
-        bool _loadingDelete = false;
-        bool _loadingSave = false;
-        bool _isBusy = false;
+        private bool _loadingDelete;
 
         protected override async Task OnParametersSetAsync()
         {
             if (_loadedOrderId == OrderId)
                 return;
 
-            var requestedId = OrderId;
-            _loadedOrderId = requestedId;
+            _loadedOrderId = OrderId;
+            _currentSection = SectionsEnums.OrderDetailsSection.GeneralInformation;
+            await LoadOrder();
+        }
+
+        private async Task LoadOrder()
+        {
+            var loadVersion = ++_loadVersion;
+            _loadingOrder = true;
             _order = null;
-            if (int.TryParse(requestedId, out var id))
+            _progress = [];
+
+            try
             {
+                if (!int.TryParse(OrderId, out var id) || id <= 0)
+                    return;
+
                 var order = await OrderService.GetEntityAsync(id);
-                if (_loadedOrderId == requestedId)
-                    _order = order;
+                if (_loadVersion != loadVersion || order is null)
+                    return;
+
+                _order = order;
+                _progress = OrderProgressDefinition.Build(order, Localizer);
+            }
+            finally
+            {
+                if (_loadVersion == loadVersion)
+                    _loadingOrder = false;
             }
         }
 
@@ -42,31 +62,6 @@ namespace MagFlow.Web.Pages.Modules.Orders.Order
                 return;
             _currentSection = section;
             StateHasChanged();
-        }
-
-        private static IEnumerable<(string Label, string Value)> SummaryFields(OrderDTO order)
-        {
-            if (!string.IsNullOrWhiteSpace(order.ClientOrderNumber))
-                yield return (Langs.OrderClientReference, order.ClientOrderNumber);
-            if (order.PlannedCompletionDate is DateTime completion)
-                yield return (order.Kind == OrderKind.Sale ? Langs.OrderPlannedIssueDate : Langs.OrderDueDate, completion.ToShortDateString());
-            if (order.PlannedReceiptDate is DateTime receipt)
-                yield return (Langs.OrderPlannedReceiptDate, receipt.ToShortDateString());
-            if (order.PlannedMaterialDeliveryDate is DateTime material)
-                yield return (Langs.OrderPlannedMaterialDeliveryDate, material.ToShortDateString());
-            if (!string.IsNullOrWhiteSpace(order.PlannedWarehouseName))
-                yield return (Langs.OrderTargetWarehouse, order.PlannedWarehouseName);
-            if (order.RentalFrom is DateTime from)
-                yield return (Langs.OrderRentalFrom, from.ToShortDateString());
-            if (order.RentalTo is DateTime to)
-                yield return (Langs.OrderRentalTo, to.ToShortDateString());
-            if (!string.IsNullOrWhiteSpace(order.Note))
-                yield return (order.Kind switch
-                {
-                    OrderKind.Internal => Langs.OrderPurpose,
-                    OrderKind.Maintenance => Langs.OrderMaintenanceScope,
-                    _ => Langs.OrderNotes
-                }, order.Note);
         }
 
         private async Task DeleteOrder()

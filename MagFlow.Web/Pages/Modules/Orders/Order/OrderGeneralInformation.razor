@@ -1,5 +1,246 @@
-﻿<h3>OrderGeneralInformation</h3>
+﻿@using MagFlow.BLL.Helpers
+@using MagFlow.BLL.Services.Interfaces
+@using MagFlow.Shared.DTOs.CompanyScope
+@using MagFlow.Shared.Models
+@using MagFlow.Web.Components.DataGrid
+@using MudBlazor
+@inject IOrderService OrderService
+@inject ILogger<OrderGeneralInformation> Logger
+@implements IDisposable
+
+<div class="order-workspace">
+    <div class="order-summary">
+        <MudPaper Elevation="0" Class="pa-3 summary-card">
+            <div class="summary-heading">
+                <MudIcon Icon="@Icons.Material.Outlined.CorporateFare" Size="Size.Small" />
+                <MudText Typo="Typo.subtitle2">@Localizer[Langs.Contractor]</MudText>
+            </div>
+            @if (string.IsNullOrWhiteSpace(Order.ContractorName))
+            {
+                <MudText Typo="Typo.body2">@Localizer[Langs.OrderNoContractor]</MudText>
+            }
+            else
+            {
+                <dl class="summary-fields">
+                    <dd class="full-width">
+                        <strong>@Order.ContractorName</strong>
+                    </dd>
+                    @if (!string.IsNullOrWhiteSpace(Order.ContractorTaxNumber))
+                    {
+                        <dt>@Localizer[Langs.TaxNumber]</dt>
+                        <dd>@Order.ContractorTaxNumber</dd>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Order.ContractorPhone))
+                    {
+                        <dt>@Localizer[Langs.Phone]</dt>
+                        <dd>@Order.ContractorPhone</dd>
+                    }
+                </dl>
+            }
+        </MudPaper>
+
+        <MudPaper Elevation="0" Class="pa-3 summary-card">
+            <div class="summary-heading">
+                <MudIcon Icon="@Icons.Material.Outlined.CalendarToday" Size="Size.Small" />
+                <MudText Typo="Typo.subtitle2">@Localizer[Langs.OrderDatesAndLinks]</MudText>
+            </div>
+            <dl class="summary-fields">
+                @foreach (var (label, value) in SummaryFields(Order))
+                {
+                    <dt>@Localizer[label]</dt>
+                    <dd>@value</dd>
+                }
+                @if (Order.OriginalOrderId is int sourceId && !string.IsNullOrWhiteSpace(Order.OriginalOrderNumber))
+                {
+                    <dt>@Localizer[Langs.OriginalOrder]</dt>
+                    <dd><MudLink Href="@($"/order/{sourceId}")" Typo="Typo.body2">@Order.OriginalOrderNumber</MudLink></dd>
+                }
+            </dl>
+        </MudPaper>
+
+        <MudPaper Elevation="0" Class="pa-3 summary-card">
+            <div class="summary-heading">
+                <MudIcon Icon="@Icons.Material.Outlined.AttachMoney" Size="Size.Small" />
+                <MudText Typo="Typo.subtitle2">@Localizer[Langs.OrderSummary]</MudText>
+            </div>
+            <dl class="summary-fields totals">
+                <dt>@Localizer[Langs.OrderTotalQuantity]</dt>
+                <dd>
+                    @if (Order.ItemsCount == 0)
+                    {
+                        <text>0</text>
+                    }
+                    @foreach (var (quantity, symbol) in _quantities)
+                    {
+                        <div>@quantity.ToString("0.####") @symbol</div>
+                    }
+                </dd>
+                @foreach (var total in _totals)
+                {
+                    <dt>@Localizer[Langs.OrderNetValue]</dt>
+                    <dd>@total.Net.ToString("N2") @total.CurrencyCode</dd>
+                    @if (total.Taxes.Count == 0)
+                    {
+                        <dt>@Localizer[Langs.OrderVat]</dt>
+                        <dd>@decimal.Zero.ToString("N2") @total.CurrencyCode</dd>
+                    }
+                    @foreach (var tax in total.Taxes)
+                    {
+                        <dt>@string.Format(Localizer[Langs.OrderVatRate], tax.Rate)</dt>
+                        <dd>@tax.Amount.ToString("N2") @total.CurrencyCode</dd>
+                    }
+                    <dt class="gross">@Localizer[Langs.OrderGrossValue]</dt>
+                    <dd class="gross">@total.Gross.ToString("N2") @total.CurrencyCode</dd>
+                }
+            </dl>
+        </MudPaper>
+    </div>
+
+    <div class="order-table-region">
+        <MagFlowDataGrid T="OrderItemDTO" VirtualizeServerData="LoadOrderItems"
+                         ShowPager="false" Virtualize="true" Height="100%" ItemSize="37" OverscanCount="10"
+                         DataGridId="@MagFlow.Shared.Constants.Identificators.DataGridID.ORDER_ITEMS"
+                         Filterable="false" DisableFiltering="true" MultiSelection="true"
+                         Class="align-self-stretch mud-table-overflow-hidden flex-grow-1 dg-fixed-pager striped-grid overflow-x-auto my-2 shadow-none">
+            <ToolBarContent>
+                <MudText Typo="Typo.h6">@Localizer[Langs.OrderItems]</MudText>
+            </ToolBarContent>
+            <Columns>
+                <SelectColumn T="OrderItemDTO" HeaderStyle="width: 1%" />
+                <MagFlowPropertyColumn T="OrderItemDTO" TProperty="string" TFilter="string" Title="@Localizer[Langs.Name]" Property="item => item.ProductName ?? string.Empty" />
+                <MagFlowPropertyColumn T="OrderItemDTO" TProperty="string" TFilter="string" Title="@Localizer[Langs.Code]" Property="item => item.ProductCode ?? string.Empty" />
+                <MagFlowTemplateColumn T="OrderItemDTO" TFilter="Enums.EntityStatus" Title="@Localizer[Langs.OrderItemProductStatus]">
+                    <CellTemplate>
+                        @if (context.Item.ProductStatus is { } status)
+                        {
+                            <MudChip T="string" Class="m-0" Size="Size.Small" Color="@status.ToColor()">
+                                @status.GetDisplayName(Localizer)
+                            </MudChip>
+                        }
+                    </CellTemplate>
+                </MagFlowTemplateColumn>
+                <MagFlowPropertyColumn T="OrderItemDTO" TProperty="string" TFilter="string" Title="@Localizer[Langs.Type]" Property="item => item.ProductType ?? string.Empty" />
+                <MagFlowPropertyColumn T="OrderItemDTO" TProperty="string" TFilter="string" Title="@Localizer[Langs.Category]" Property="item => item.ProductCategory ?? string.Empty" />
+                <MagFlowPropertyColumn T="OrderItemDTO" TProperty="string" TFilter="string" Title="@Localizer[Langs.UnitShort]" Property="item => item.UnitSymbol ?? string.Empty" />
+                <MagFlowPropertyColumn T="OrderItemDTO" TProperty="decimal" TFilter="decimal" Title="@Localizer[Langs.Quantity]" Property="item => item.Quantity" Format="0.####" />
+                <MagFlowPropertyColumn T="OrderItemDTO" TProperty="decimal" TFilter="decimal" Title="@Localizer[Langs.OrderItemUnitPrice]" Property="item => item.UnitPrice">
+                    <CellTemplate>
+                        @context.Item.UnitPrice.ToString("#,##0.00##") @context.Item.Currency.GetDisplayName(Localizer)
+                    </CellTemplate>
+                </MagFlowPropertyColumn>
+                <MagFlowPropertyColumn T="OrderItemDTO" TProperty="decimal" TFilter="decimal" Title="@Localizer[Langs.TaxRate]" Property="item => item.VatRate" Format="0.####'%'" />
+                <MagFlowPropertyColumn T="OrderItemDTO" TProperty="decimal" TFilter="decimal" Title="@Localizer[Langs.Value]" Property="item => item.Value">
+                    <CellTemplate>
+                        @context.Item.Value.ToString("N2") @context.Item.Currency.GetDisplayName(Localizer)
+                    </CellTemplate>
+                </MagFlowPropertyColumn>
+                <MagFlowPropertyColumn T="OrderItemDTO" TProperty="string" TFilter="string" Title="@Localizer[Langs.OrderNotes]" Property="item => item.Note ?? string.Empty" CellClass="order-item-note" />
+            </Columns>
+            <NoRecordsContent>
+                <MudText Class="pa-4">@(_itemsLoadFailed ? Localizer[Langs.CouldNotLoadData] : Localizer[Langs.OrderNoItems])</MudText>
+            </NoRecordsContent>
+        </MagFlowDataGrid>
+    </div>
+</div>
 
 @code {
+    [Parameter, EditorRequired]
+    public OrderDTO Order { get; set; } = default!;
 
+    private const int BatchSize = 100;
+    private readonly Dictionary<int, Task<IReadOnlyList<OrderItemDTO>>> _batches = [];
+    private readonly CancellationTokenSource _lifetime = new();
+    private bool _itemsLoadFailed;
+
+    private async Task<GridData<OrderItemDTO>> LoadOrderItems(GridStateVirtualize<OrderItemDTO> state, CancellationToken cancellationToken)
+    {
+        var end = Math.Min(state.StartIndex + state.Count, Order.ItemsCount);
+        var rows = new List<OrderItemDTO>();
+        try
+        {
+            for (var index = state.StartIndex; index < end;)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                var offset = index / BatchSize * BatchSize;
+                if (!_batches.TryGetValue(offset, out var request))
+                {
+                    // Overlapping viewport requests share the same fetch until the order is closed.
+                    request = OrderService.GetOrderItems(Order.Id, offset, BatchSize, _lifetime.Token);
+                    _batches.Add(offset, request);
+                }
+
+                var batch = await request.WaitAsync(cancellationToken);
+                var batchEnd = Math.Min(end, offset + batch.Count);
+                if (batchEnd <= index)
+                    break;
+
+                for (; index < batchEnd; index++)
+                    rows.Add(batch[index - offset]);
+            }
+
+            _itemsLoadFailed = false;
+            return new GridData<OrderItemDTO> { Items = rows, TotalItems = Order.ItemsCount };
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested || _lifetime.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Failed to load items for order {OrderId}", Order.Id);
+            _batches.Clear();
+            _itemsLoadFailed = true;
+            return new GridData<OrderItemDTO> { Items = [], TotalItems = 0 };
+        }
+    }
+
+    public void Dispose()
+    {
+        _lifetime.Cancel();
+        _lifetime.Dispose();
+    }
+
+    private IReadOnlyList<(decimal Quantity, string? Symbol)> _quantities = [];
+    private IReadOnlyList<CurrencyTotal> _totals = [];
+
+    private sealed record CurrencyTotal(string CurrencyCode, decimal Net, IReadOnlyList<(decimal Rate, decimal Amount)> Taxes)
+    {
+        public decimal Gross => Net + Taxes.Sum(tax => tax.Amount);
+    }
+
+    protected override void OnParametersSet()
+    {
+        _quantities = Order.ItemTotals
+            .GroupBy(item => (item.UnitId, item.UnitSymbol))
+            .OrderBy(group => group.Key.UnitSymbol)
+            .Select(group => (group.Sum(item => item.Quantity), group.Key.UnitSymbol)).ToArray();
+        _totals = Order.ItemsCount == 0
+            ? [new CurrencyTotal(nameof(Enums.Currency.PLN), 0m, [])]
+            : Order.ItemTotals.GroupBy(item => item.Currency).OrderBy(group => group.Key)
+                .Select(CalculateTotal).ToArray();
+    }
+
+    private static CurrencyTotal CalculateTotal(IGrouping<Enums.Currency, OrderItemTotalDTO> items)
+    {
+        var code = items.Key == Enums.Currency.EURO ? "EUR" : items.Key.ToString();
+        var net = decimal.Round(items.Sum(item => item.Value), 2, MidpointRounding.AwayFromZero);
+        var taxes = items.GroupBy(item => item.VatRate).OrderBy(group => group.Key)
+            .Select(group =>
+            {
+                var tax = group.Sum(item => item.Value) * group.Key / 100m;
+                return (Rate: group.Key, Amount: decimal.Round(tax, 2, MidpointRounding.AwayFromZero));
+            }).ToArray();
+        return new CurrencyTotal(code, net, taxes);
+    }
+
+    private static IEnumerable<(string Label, string Value)> SummaryFields(OrderDTO order)
+    {
+        if (order.CreatedAt is DateTime createdAt)
+            yield return (Langs.CreationDate, createdAt.ToLocalTime().ToShortDateString());
+
+        yield return (Langs.OrderDate, order.OrderDate.ToShortDateString());
+
+        if (!string.IsNullOrWhiteSpace(order.ClientOrderNumber))
+            yield return (Langs.OrderClientOrderNumber, order.ClientOrderNumber);
+    }
 }

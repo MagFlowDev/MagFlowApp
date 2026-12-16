@@ -1,0 +1,54 @@
+.order-header {
+    container: order-header / inline-size;
+    min-height: 64px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    position: relative;
+    flex-shrink: 0;
+    background: var(--mud-palette-primary-text);
+}
+
+.order-header-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "identity actions";
+    align-items: center;
+    gap: 8px 16px;
+    flex: 1;
+    min-width: 0;
+    min-height: 64px;
+    margin-inline-start: 48px;
+    padding: 8px 16px;
+}
+
+.order-header-content.with-progress {
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
+    grid-template-areas: "identity progress actions";
+}
+
+.order-identity {
+    grid-area: identity;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.order-actions {
+    grid-area: actions;
+    gap: 8px;
+}
+
+.order-header-progress {
+    grid-area: progress;
+    min-width: 0;
+}
+
+@container order-header (max-width: 62rem) {
+    .order-header-content.with-progress {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "identity actions"
+            "progress progress";
+    }
+}
