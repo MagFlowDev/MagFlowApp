@@ -17,9 +17,9 @@ namespace MagFlow.Web.Resources {
     /// </summary>
     // Ta klasa została automatycznie wygenerowana za pomocą klasy StronglyTypedResourceBuilder
     // przez narzędzie, takie jak ResGen lub Visual Studio.
-    // Aby dodać lub usunąć składową, edytuj plik ResX, a następnie ponownie uruchom narzędzie ResGen
+    // Aby dodać lub usunąć członka, edytuj plik .ResX, a następnie ponownie uruchom ResGen
     // z opcją /str lub ponownie utwórz projekt VS.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Langs {
@@ -3517,6 +3517,15 @@ namespace MagFlow.Web.Resources {
         }
         
         /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Numer zlecenia klienta.
+        /// </summary>
+        public static string OrderClientOrderNumber {
+            get {
+                return ResourceManager.GetString("OrderClientOrderNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Numer klienta.
         /// </summary>
         public static string OrderClientReference {
@@ -3535,11 +3544,65 @@ namespace MagFlow.Web.Resources {
         }
         
         /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Terminy i powiązania.
+        /// </summary>
+        public static string OrderDatesAndLinks {
+            get {
+                return ResourceManager.GetString("OrderDatesAndLinks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Nie udało się wczytać szczegółów zamówienia..
+        /// </summary>
+        public static string OrderDetailsLoadFailed {
+            get {
+                return ResourceManager.GetString("OrderDetailsLoadFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Termin realizacji.
         /// </summary>
         public static string OrderDueDate {
             get {
                 return ResourceManager.GetString("OrderDueDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Brutto.
+        /// </summary>
+        public static string OrderGrossValue {
+            get {
+                return ResourceManager.GetString("OrderGrossValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Status produktu.
+        /// </summary>
+        public static string OrderItemProductStatus {
+            get {
+                return ResourceManager.GetString("OrderItemProductStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Pozycje.
+        /// </summary>
+        public static string OrderItems {
+            get {
+                return ResourceManager.GetString("OrderItems", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Cena jednostkowa.
+        /// </summary>
+        public static string OrderItemUnitPrice {
+            get {
+                return ResourceManager.GetString("OrderItemUnitPrice", resourceCulture);
             }
         }
         
@@ -3625,6 +3688,33 @@ namespace MagFlow.Web.Resources {
         }
         
         /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Wartość netto.
+        /// </summary>
+        public static string OrderNetValue {
+            get {
+                return ResourceManager.GetString("OrderNetValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Brak przypisanego kontrahenta..
+        /// </summary>
+        public static string OrderNoContractor {
+            get {
+                return ResourceManager.GetString("OrderNoContractor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Zamówienie nie ma jeszcze pozycji..
+        /// </summary>
+        public static string OrderNoItems {
+            get {
+                return ResourceManager.GetString("OrderNoItems", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Uwagi.
         /// </summary>
         public static string OrderNotes {
@@ -3684,6 +3774,51 @@ namespace MagFlow.Web.Resources {
         public static string OrderPlanOptional {
             get {
                 return ResourceManager.GetString("OrderPlanOptional", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Postęp zamówienia.
+        /// </summary>
+        public static string OrderProgress {
+            get {
+                return ResourceManager.GetString("OrderProgress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Etap ukończony.
+        /// </summary>
+        public static string OrderProgressCompleted {
+            get {
+                return ResourceManager.GetString("OrderProgressCompleted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Pokaż następny etap.
+        /// </summary>
+        public static string OrderProgressNext {
+            get {
+                return ResourceManager.GetString("OrderProgressNext", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Pokaż poprzedni etap.
+        /// </summary>
+        public static string OrderProgressPrevious {
+            get {
+                return ResourceManager.GetString("OrderProgressPrevious", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Etap pominięty.
+        /// </summary>
+        public static string OrderProgressSkipped {
+            get {
+                return ResourceManager.GetString("OrderProgressSkipped", resourceCulture);
             }
         }
         
@@ -3760,11 +3895,119 @@ namespace MagFlow.Web.Resources {
         }
         
         /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Potwierdzone.
+        /// </summary>
+        public static string OrderStatusConfirmed {
+            get {
+                return ResourceManager.GetString("OrderStatusConfirmed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Diagnoza.
+        /// </summary>
+        public static string OrderStatusDiagnosis {
+            get {
+                return ResourceManager.GetString("OrderStatusDiagnosis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Zrealizowane.
+        /// </summary>
+        public static string OrderStatusFulfilled {
+            get {
+                return ResourceManager.GetString("OrderStatusFulfilled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Nowe.
         /// </summary>
         public static string OrderStatusNew {
             get {
                 return ResourceManager.GetString("OrderStatusNew", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Kompletowane.
+        /// </summary>
+        public static string OrderStatusPicking {
+            get {
+                return ResourceManager.GetString("OrderStatusPicking", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Procesowane.
+        /// </summary>
+        public static string OrderStatusProcessing {
+            get {
+                return ResourceManager.GetString("OrderStatusProcessing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Wynajęte.
+        /// </summary>
+        public static string OrderStatusRented {
+            get {
+                return ResourceManager.GetString("OrderStatusRented", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Zwrócone.
+        /// </summary>
+        public static string OrderStatusReturned {
+            get {
+                return ResourceManager.GetString("OrderStatusReturned", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Serwisowane.
+        /// </summary>
+        public static string OrderStatusServicing {
+            get {
+                return ResourceManager.GetString("OrderStatusServicing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Do wydania.
+        /// </summary>
+        public static string OrderStatusToIssue {
+            get {
+                return ResourceManager.GetString("OrderStatusToIssue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Do przyjęcia.
+        /// </summary>
+        public static string OrderStatusToReceive {
+            get {
+                return ResourceManager.GetString("OrderStatusToReceive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Oczekujące.
+        /// </summary>
+        public static string OrderStatusWaiting {
+            get {
+                return ResourceManager.GetString("OrderStatusWaiting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Podsumowanie.
+        /// </summary>
+        public static string OrderSummary {
+            get {
+                return ResourceManager.GetString("OrderSummary", resourceCulture);
             }
         }
         
@@ -3778,11 +4021,38 @@ namespace MagFlow.Web.Resources {
         }
         
         /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Łączna ilość.
+        /// </summary>
+        public static string OrderTotalQuantity {
+            get {
+                return ResourceManager.GetString("OrderTotalQuantity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Wybrany typ zamówienia jest niedostępny..
         /// </summary>
         public static string OrderTypeUnavailable {
             get {
                 return ResourceManager.GetString("OrderTypeUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu VAT.
+        /// </summary>
+        public static string OrderVat {
+            get {
+                return ResourceManager.GetString("OrderVat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu VAT {0:0.####}%.
+        /// </summary>
+        public static string OrderVatRate {
+            get {
+                return ResourceManager.GetString("OrderVatRate", resourceCulture);
             }
         }
         

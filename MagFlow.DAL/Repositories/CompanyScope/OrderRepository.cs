@@ -60,6 +60,40 @@ namespace MagFlow.DAL.Repositories.CompanyScope
                 .ToListAsync(cancellationToken);
         }
 
+        private static IQueryable<OrderItem> ItemsForOrder(CompanyDbContext context, int orderId) =>
+            context.Orders.AsNoTracking()
+                .Where(order => order.Id == orderId)
+                .SelectMany(order => order.Items);
+
+        public async Task<IReadOnlyList<OrderItemTotalDTO>> GetOrderItemTotals(int orderId)
+        {
+            await using var context = _companyContextFactory.CreateDbContext();
+            return await ItemsForOrder(context, orderId)
+                .GroupBy(item => new
+                {
+                    item.Product!.UnitId,
+                    item.Product.Unit!.Symbol,
+                    item.Currency,
+                    item.VatRate
+                })
+                .Select(group => new OrderItemTotalDTO(
+                    group.Key.UnitId, group.Key.Symbol, group.Key.Currency, group.Key.VatRate,
+                    group.Count(), group.Sum(item => item.Quantity), group.Sum(item => item.Price * item.Quantity)))
+                .ToListAsync();
+        }
+
+        public async Task<IReadOnlyList<OrderItem>> GetOrderItems(int orderId, int offset, int limit, CancellationToken cancellationToken)
+        {
+            await using var context = _companyContextFactory.CreateDbContext();
+            return await ItemsForOrder(context, orderId)
+                .OrderBy(item => item.Id)
+                .Skip(offset).Take(limit)
+                .Include(item => item.Product).ThenInclude(product => product!.Unit)
+                .Include(item => item.Product).ThenInclude(product => product!.Type)
+                .Include(item => item.Product).ThenInclude(product => product!.Category)
+                .ToListAsync(cancellationToken);
+        }
+
         public async Task<bool> IsOrderContractorAvailable(int id)
         {
             await using var context = _companyContextFactory.CreateDbContext();

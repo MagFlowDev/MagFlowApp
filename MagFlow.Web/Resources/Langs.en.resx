@@ -2259,4 +2259,94 @@
   <data name="Processes" xml:space="preserve">
     <value>Processes</value>
   </data>
+  <data name="OrderItems" xml:space="preserve">
+    <value>Items</value>
+  </data>
+  <data name="OrderDatesAndLinks" xml:space="preserve">
+    <value>Dates and links</value>
+  </data>
+  <data name="OrderSummary" xml:space="preserve">
+    <value>Summary</value>
+  </data>
+  <data name="OrderNoItems" xml:space="preserve">
+    <value>This order has no items yet.</value>
+  </data>
+  <data name="OrderNoContractor" xml:space="preserve">
+    <value>No contractor assigned.</value>
+  </data>
+  <data name="OrderItemProductStatus" xml:space="preserve">
+    <value>Product status</value>
+  </data>
+  <data name="OrderItemUnitPrice" xml:space="preserve">
+    <value>Unit price</value>
+  </data>
+  <data name="OrderDetailsLoadFailed" xml:space="preserve">
+    <value>Could not load the order details.</value>
+  </data>
+  <data name="OrderProgress" xml:space="preserve">
+    <value>Order progress</value>
+  </data>
+  <data name="OrderProgressPrevious" xml:space="preserve">
+    <value>Show previous stage</value>
+  </data>
+  <data name="OrderProgressNext" xml:space="preserve">
+    <value>Show next stage</value>
+  </data>
+  <data name="OrderProgressCompleted" xml:space="preserve">
+    <value>Stage completed</value>
+  </data>
+  <data name="OrderProgressSkipped" xml:space="preserve">
+    <value>Stage skipped</value>
+  </data>
+  <data name="OrderStatusConfirmed" xml:space="preserve">
+    <value>Confirmed</value>
+  </data>
+  <data name="OrderStatusToReceive" xml:space="preserve">
+    <value>Ready to receive</value>
+  </data>
+  <data name="OrderStatusPicking" xml:space="preserve">
+    <value>Picking</value>
+  </data>
+  <data name="OrderStatusWaiting" xml:space="preserve">
+    <value>Waiting</value>
+  </data>
+  <data name="OrderStatusProcessing" xml:space="preserve">
+    <value>Processing</value>
+  </data>
+  <data name="OrderStatusDiagnosis" xml:space="preserve">
+    <value>Diagnosis</value>
+  </data>
+  <data name="OrderStatusServicing" xml:space="preserve">
+    <value>Servicing</value>
+  </data>
+  <data name="OrderStatusToIssue" xml:space="preserve">
+    <value>Ready to issue</value>
+  </data>
+  <data name="OrderStatusRented" xml:space="preserve">
+    <value>Rented out</value>
+  </data>
+  <data name="OrderStatusReturned" xml:space="preserve">
+    <value>Returned</value>
+  </data>
+  <data name="OrderStatusFulfilled" xml:space="preserve">
+    <value>Fulfilled</value>
+  </data>
+  <data name="OrderTotalQuantity" xml:space="preserve">
+    <value>Total quantity</value>
+  </data>
+  <data name="OrderNetValue" xml:space="preserve">
+    <value>Net value</value>
+  </data>
+  <data name="OrderVat" xml:space="preserve">
+    <value>VAT</value>
+  </data>
+  <data name="OrderVatRate" xml:space="preserve">
+    <value>VAT {0:0.####}%</value>
+  </data>
+  <data name="OrderGrossValue" xml:space="preserve">
+    <value>Gross</value>
+  </data>
+  <data name="OrderClientOrderNumber" xml:space="preserve">
+    <value>Customer order number</value>
+  </data>
 </root>

@@ -19,24 +19,32 @@
 @inherits AuthComponentBase
 @attribute [Authorize(Policy = MagFlow.Shared.Constants.Policies.Claims.ORDERS_READ)]
 
-<div class="d-flex flex-column w-100 flex-grow-1 overflow-visible" style="min-height: 0;" >
-    <div class="d-flex align-items-center align-self-stretch justify-content-between w-100 overflow-visible" style="padding: 0; margin-bottom: 8px; position: relative;">
+<div class="d-flex flex-column w-100 flex-grow-1 overflow-visible" style="min-height: 0;">
+    <div class="d-flex align-items-center align-self-stretch justify-content-between w-100 overflow-visible order-header">
         <ReturnFab OnClick="@(() => NavigationManager.NavigateTo("/"))" />
-        @* Header *@
-        <div class="d-flex align-self-stretch align-items-center mud-height-full w-100" style="min-height: 64px; height: 64px; border-radius: 4px; background: var(--mud-palette-primary-text); ">
-            <div class="d-flex align-self-stretch align-items-center justify-content-between w-100 px-4" style="margin-left: 48px;">
-                <div class="d-flex align-items-center justify-content-start" style="gap: 24px">
-                    <MudText Typo="Typo.h6" Style="font-weight: 500">@_order?.OrderNumber</MudText>
-                    @if (_order != null)
+        @if (_order is { } order)
+        {
+            <div class="order-header-content @(_progress.Count > 0 ? "with-progress" : null)">
+                <div class="d-flex align-items-center order-identity">
+                    <MudText Typo="Typo.h6" Style="font-weight: 500">@order.OrderNumber</MudText>
+                    <MudChip T="string" Class="m-0" Variant="Variant.Filled" Size="Size.Small">
+                        @(order.Kind == OrderKind.Unknown ? order.OrderTypeName : order.Kind.GetDisplayName(Localizer))
+                    </MudChip>
+                    @if (_progress.Count == 0 || order.Status != Enums.EntityStatus.New)
                     {
-                        <MudChip T="string" Class="m-0" Variant="Variant.Filled">
-                            @(_order.Kind == OrderKind.Unknown ? _order.OrderTypeName : _order.Kind.GetDisplayName(Localizer))
+                        <MudChip T="string" Class="m-0" Variant="Variant.Filled" Size="Size.Small" Color="@order.Status.ToColor()">
+                            @order.Status.GetDisplayName(Localizer)
                         </MudChip>
-                        <MudChip T="string" Class="m-0" Variant="Variant.Filled" Color="@_order.Status.ToColor()">@_order.Status.GetDisplayName(Localizer)</MudChip>
                     }
                 </div>
-                <div class="d-flex align-items-center align-self-stretch justify-content-end" style="gap: 8px;">
-                    @if (_order?.Status == Enums.EntityStatus.New)
+                @if (_progress.Count > 0)
+                {
+                    <div class="order-header-progress">
+                        <OrderProgress @key="(order.Id, order.Status)" Steps="@_progress" />
+                    </div>
+                }
+                <div class="d-flex align-items-center justify-content-end order-actions">
+                    @if (order.Status == Enums.EntityStatus.New)
                     {
                         <AuthorizeView Policy="@MagFlow.Shared.Constants.Policies.Claims.ORDERS_DELETE" Context="authorizedContext">
                             <Authorized>
@@ -46,70 +54,75 @@
                     }
                 </div>
             </div>
+        }
+    </div>
+    @if (_loadingOrder)
+    {
+        <MudProgressLinear Indeterminate="true" />
+    }
+    else if (_order is null)
+    {
+        <MudAlert Severity="Severity.Error">@Localizer[Langs.OrderDetailsLoadFailed]</MudAlert>
+        <MudButton Class="align-self-start" OnClick="LoadOrder">@Localizer[Langs.Refresh]</MudButton>
+    }
+    else
+    {
+        <div class="d-flex w-100" style="flex: 1 1 0; min-height: 0">
+            <MudPaper Height="100%" Style="overflow:hidden; position:relative; background-color: transparent" Class="w-100" Elevation="0">
+                <MudDrawerContainer Class="mud-height-full">
+                    <MudDrawer @bind-Open="@_isMenuOpened" Fixed="true" Elevation="0" Variant="@DrawerVariant.Mini" Breakpoint="Breakpoint.None">
+                        <MudNavMenu>
+                            <MudNavLink Icon="@(_isMenuOpened ? Icons.Material.Outlined.ChevronLeft : Icons.Material.Outlined.ChevronRight)" OnClick="@(() => { _isMenuOpened = !_isMenuOpened; })" Ripple="false" />
+                            <MudTooltip Text="@Localizer[Langs.GeneralInformation]" Disabled="@_isMenuOpened" Delay="@Constants.Tooltip.DELAY" RootClass="w-100">
+                                <MudNavLink Match="NavLinkMatch.All" Icon="@Icons.Material.Outlined.Label" OnClick="@(() => OnSectionChanged(SectionsEnums.OrderDetailsSection.GeneralInformation))" IconColor="@_currentSection.GetIconColor(SectionsEnums.OrderDetailsSection.GeneralInformation)" Class="@_currentSection.GetNavClass(SectionsEnums.OrderDetailsSection.GeneralInformation)">@Localizer[Langs.GeneralInformation]</MudNavLink>
+                            </MudTooltip>
+                            <MudTooltip Text="@Localizer[Langs.Processes]" Disabled="@_isMenuOpened" Delay="@Constants.Tooltip.DELAY" RootClass="w-100">
+                                <MudNavLink Match="NavLinkMatch.All" Icon="@Icons.Material.Outlined.AccountTree" OnClick="@(() => OnSectionChanged(SectionsEnums.OrderDetailsSection.Processes))" IconColor="@_currentSection.GetIconColor(SectionsEnums.OrderDetailsSection.Processes)" Class="@_currentSection.GetNavClass(SectionsEnums.OrderDetailsSection.Processes)">@Localizer[Langs.Processes]</MudNavLink>
+                            </MudTooltip>
+                            <MudTooltip Text="@Localizer[Langs.Deliveries]" Disabled="@_isMenuOpened" Delay="@Constants.Tooltip.DELAY" RootClass="w-100">
+                                <MudNavLink Match="NavLinkMatch.All" Icon="@Icons.Material.Outlined.LocalShipping" OnClick="@(() => OnSectionChanged(SectionsEnums.OrderDetailsSection.Deliveries))" IconColor="@_currentSection.GetIconColor(SectionsEnums.OrderDetailsSection.Deliveries)" Class="@_currentSection.GetNavClass(SectionsEnums.OrderDetailsSection.Deliveries)">@Localizer[Langs.Deliveries]</MudNavLink>
+                            </MudTooltip>
+                            <MudTooltip Text="@Localizer[Langs.Documents]" Disabled="@_isMenuOpened" Delay="@Constants.Tooltip.DELAY" RootClass="w-100">
+                                <MudNavLink Match="NavLinkMatch.All" Icon="@Icons.Material.Outlined.Description" OnClick="@(() => OnSectionChanged(SectionsEnums.OrderDetailsSection.Documents))" IconColor="@_currentSection.GetIconColor(SectionsEnums.OrderDetailsSection.Documents)" Class="@_currentSection.GetNavClass(SectionsEnums.OrderDetailsSection.Documents)">@Localizer[Langs.Documents]</MudNavLink>
+                            </MudTooltip>
+                            <MudTooltip Text="@Localizer[Langs.History]" Disabled="@_isMenuOpened" Delay="@Constants.Tooltip.DELAY" RootClass="w-100">
+                                <MudNavLink Match="NavLinkMatch.All" Icon="@Icons.Material.Outlined.History" OnClick="@(() => OnSectionChanged(SectionsEnums.OrderDetailsSection.History))" IconColor="@_currentSection.GetIconColor(SectionsEnums.OrderDetailsSection.History)" Class="@_currentSection.GetNavClass(SectionsEnums.OrderDetailsSection.History)">@Localizer[Langs.History]</MudNavLink>
+                            </MudTooltip>
+                        </MudNavMenu>
+                    </MudDrawer>
+                    <div class="d-flex flex-grow-1 justify-center align-center mud-height-full" style="padding-left: 8px; min-height: 0">
+                        <CascadingValue Value="@_order" TValue="OrderDTO" Name="Order">
+                            <div class="d-flex align-self-stretch w-100 mud-height-full overflow-auto justify-content-center"
+                                 style="min-height: 0; background: var(--mud-palette-primary-text);">
+                                @switch (_currentSection)
+                                {
+                                    case SectionsEnums.OrderDetailsSection.GeneralInformation:
+                                        <OrderGeneralInformation @key="_order" Order="@_order" />
+                                        break;
+                                    case SectionsEnums.OrderDetailsSection.Processes:
+                                        <OrderProcesses />
+                                        break;
+                                    case SectionsEnums.OrderDetailsSection.Deliveries:
+                                        <OrderDeliveries />
+                                        break;
+                                    case SectionsEnums.OrderDetailsSection.Documents:
+                                        <OrderDocuments />
+                                        break;
+                                    case SectionsEnums.OrderDetailsSection.History:
+                                        <OrderHistory />
+                                        break;
+                                    default: break;
+                                }
+                            </div>
+                        </CascadingValue>
+                    </div>
+                </MudDrawerContainer>
+            </MudPaper>
         </div>
-    </div>
-    <div class="d-flex w-100" style="flex: 1 1 0; min-height: 0">
-        <MudPaper Height="100%" Style="overflow:hidden; position:relative; background-color: transparent" Class="w-100" Elevation="0">
-            <MudDrawerContainer Class="mud-height-full">
-                <MudDrawer @bind-Open="@_isMenuOpened" Fixed="true" Elevation="0" Variant="@DrawerVariant.Mini" Breakpoint="Breakpoint.None">
-                    <MudNavMenu>
-                        <MudNavLink Icon="@(_isMenuOpened ? Icons.Material.Outlined.ChevronLeft : Icons.Material.Outlined.ChevronRight)" OnClick="@(() => { _isMenuOpened = !_isMenuOpened; })" Ripple="false" />
-                        <MudTooltip Text="@Localizer[Langs.GeneralInformation]" Disabled="@_isMenuOpened" Delay="@Constants.Tooltip.DELAY" RootClass="w-100">
-                            <MudNavLink Match="NavLinkMatch.All" Icon="@Icons.Material.Outlined.Label" OnClick="@(() => OnSectionChanged(SectionsEnums.OrderDetailsSection.GeneralInformation))" IconColor="@_currentSection.GetIconColor(SectionsEnums.OrderDetailsSection.GeneralInformation)" Class="@_currentSection.GetNavClass(SectionsEnums.OrderDetailsSection.GeneralInformation)">@Localizer[Langs.GeneralInformation]</MudNavLink>
-                        </MudTooltip>
-                        <MudTooltip Text="@Localizer[Langs.Processes]" Disabled="@_isMenuOpened" Delay="@Constants.Tooltip.DELAY" RootClass="w-100">
-                            <MudNavLink Match="NavLinkMatch.All" Icon="@Icons.Material.Outlined.Label" OnClick="@(() => OnSectionChanged(SectionsEnums.OrderDetailsSection.Processes))" IconColor="@_currentSection.GetIconColor(SectionsEnums.OrderDetailsSection.Processes)" Class="@_currentSection.GetNavClass(SectionsEnums.OrderDetailsSection.Processes)">@Localizer[Langs.Processes]</MudNavLink>
-                        </MudTooltip>
-                        <MudTooltip Text="@Localizer[Langs.Deliveries]" Disabled="@_isMenuOpened" Delay="@Constants.Tooltip.DELAY" RootClass="w-100">
-                            <MudNavLink Match="NavLinkMatch.All" Icon="@Icons.Material.Outlined.Label" OnClick="@(() => OnSectionChanged(SectionsEnums.OrderDetailsSection.Deliveries))" IconColor="@_currentSection.GetIconColor(SectionsEnums.OrderDetailsSection.Deliveries)" Class="@_currentSection.GetNavClass(SectionsEnums.OrderDetailsSection.Deliveries)">@Localizer[Langs.Deliveries]</MudNavLink>
-                        </MudTooltip>
-                        <MudTooltip Text="@Localizer[Langs.Documents]" Disabled="@_isMenuOpened" Delay="@Constants.Tooltip.DELAY" RootClass="w-100">
-                            <MudNavLink Match="NavLinkMatch.All" Icon="@Icons.Material.Outlined.Label" OnClick="@(() => OnSectionChanged(SectionsEnums.OrderDetailsSection.Documents))" IconColor="@_currentSection.GetIconColor(SectionsEnums.OrderDetailsSection.Documents)" Class="@_currentSection.GetNavClass(SectionsEnums.OrderDetailsSection.Documents)">@Localizer[Langs.Documents]</MudNavLink>
-                        </MudTooltip>
-                        <MudTooltip Text="@Localizer[Langs.History]" Disabled="@_isMenuOpened" Delay="@Constants.Tooltip.DELAY" RootClass="w-100">
-                            <MudNavLink Match="NavLinkMatch.All" Icon="@Icons.Material.Outlined.Label" OnClick="@(() => OnSectionChanged(SectionsEnums.OrderDetailsSection.History))" IconColor="@_currentSection.GetIconColor(SectionsEnums.OrderDetailsSection.History)" Class="@_currentSection.GetNavClass(SectionsEnums.OrderDetailsSection.History)">@Localizer[Langs.History]</MudNavLink>
-                        </MudTooltip>
-                    </MudNavMenu>
-                </MudDrawer>
-                <div class="d-flex flex-grow-1 justify-center align-center mud-height-full" style="padding-left: 8px; min-height: 0">
-                    <CascadingValue Value="@_order" TValue="OrderDTO" Name="Order">
-                        @switch (_currentSection)
-                        {
-                            case SectionsEnums.OrderDetailsSection.GeneralInformation:
-                                <div class="d-flex align-self-stretch w-100 mud-height-full overflow-auto justify-content-center" style="min-height: 0; background: var(--mud-palette-primary-text);">
-                                    <OrderGeneralInformation />
-                                </div>
-                                break;
-                            case SectionsEnums.OrderDetailsSection.Processes:
-                                <div class="d-flex align-self-stretch w-100 mud-height-full overflow-auto justify-content-center" style="min-height: 0; background: var(--mud-palette-primary-text);">
-                                    <OrderProcesses />
-                                </div>
-                                break;
-                            case SectionsEnums.OrderDetailsSection.Deliveries:
-                                <div class="d-flex align-self-stretch w-100 mud-height-full overflow-auto justify-content-center" style="min-height: 0; background: var(--mud-palette-primary-text);">
-                                    <OrderDeliveries />
-                                </div>
-                                break;
-                            case SectionsEnums.OrderDetailsSection.Documents:
-                                <div class="d-flex align-self-stretch w-100 mud-height-full overflow-auto justify-content-center" style="min-height: 0; background: var(--mud-palette-primary-text);">
-                                    <OrderDocuments />
-                                </div>
-                                break;
-                            case SectionsEnums.OrderDetailsSection.History:
-                                <div class="d-flex align-self-stretch w-100 mud-height-full overflow-auto justify-content-center" style="min-height: 0; background: var(--mud-palette-primary-text);">
-                                    <OrderHistory />
-                                </div>
-                                break;
-                            default: break;
-                        }
-                    </CascadingValue>
-                </div>
-            </MudDrawerContainer>
-        </MudPaper>
-    </div>
+    }
 </div>
 
 @code {
     [Parameter]
-    public string OrderId { get; set; }
+    public string OrderId { get; set; } = string.Empty;
 }

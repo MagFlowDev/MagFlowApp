@@ -11,6 +11,7 @@ namespace MagFlow.BLL.Services.Interfaces
         Task<IReadOnlyList<OrderLookupOption>> GetOrderContractors();
         Task<IReadOnlyList<OrderLookupOption>> GetOrderWarehouses();
         Task<IReadOnlyList<OrderLookupOption>> SearchOriginalOrders(string? search, CancellationToken cancellationToken);
+        Task<IReadOnlyList<OrderItemDTO>> GetOrderItems(int orderId, int offset, int limit, CancellationToken cancellationToken);
         Task<(Enums.Result Result, int? OrderId)> AddOrder(OrderFormModel model);
     }
 }

@@ -9,6 +9,8 @@ namespace MagFlow.Shared.DTOs.CompanyScope
         public string Code { get; init; } = string.Empty;
         public string OrderNumber { get; init; } = string.Empty;
         public string? ContractorName { get; init; }
+        public string? ContractorTaxNumber { get; init; }
+        public string? ContractorPhone { get; init; }
         public Enums.EntityStatus Status { get; init; }
         public string? OrderTypeName { get; init; }
         public OrderKind Kind { get; init; }
@@ -25,6 +27,8 @@ namespace MagFlow.Shared.DTOs.CompanyScope
         public DateTime? RentalFrom { get; init; }
         public DateTime? RentalTo { get; init; }
         public decimal? Value { get; init; }
+        public int ItemsCount { get; init; }
+        public IReadOnlyList<OrderItemTotalDTO> ItemTotals { get; init; } = [];
         public DateTime? CreatedAt { get; set; }
         public DateTime? RemovedAt { get; set; }
     }

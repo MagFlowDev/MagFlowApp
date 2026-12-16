@@ -43,7 +43,25 @@ namespace MagFlow.BLL.Services
             IQueryable<Order> IncludeDetails(IQueryable<Order> query) => OrderDetails(includes?.Invoke(query) ?? query);
             var order = await _orderRepository.GetAsync(order => order.Id == id, IncludeDetails)
                 ?? await _orderRepository.GetAsync(order => order.Id == id, IncludeDetails, archive: true);
-            return order is null ? null : OrderMapper.ToDTO(order);
+            if (order is null)
+                return null;
+
+            try
+            {
+                var totals = await _orderRepository.GetOrderItemTotals(id);
+                return OrderMapper.ToDTO(order, totals);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Failed to load totals for order {OrderId}", id);
+                return null;
+            }
+        }
+
+        public async Task<IReadOnlyList<OrderItemDTO>> GetOrderItems(int orderId, int offset, int limit, CancellationToken cancellationToken)
+        {
+            var items = await _orderRepository.GetOrderItems(orderId, offset, limit, cancellationToken);
+            return items.Select(OrderMapper.ToItemDTO).ToArray();
         }
 
         public override async Task<Enums.Result> DeleteEntity(OrderDTO dto) =>
@@ -131,6 +149,6 @@ namespace MagFlow.BLL.Services
         private static IQueryable<Order> OrderDetails(IQueryable<Order> query) => query
             .Include(order => order.Contractor).Include(order => order.OrderType)
             .Include(order => order.OriginalOrder).ThenInclude(order => order!.OrderType)
-            .Include(order => order.PlannedWarehouse).Include(order => order.Items);
+            .Include(order => order.PlannedWarehouse);
     }
 }

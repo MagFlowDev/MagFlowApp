@@ -11,6 +11,8 @@ namespace MagFlow.DAL.Repositories.CompanyScope.Interfaces
         Task<IReadOnlyList<OrderLookupOption>> GetOrderContractors();
         Task<IReadOnlyList<OrderLookupOption>> GetOrderWarehouses();
         Task<IReadOnlyList<OrderLookupOption>> SearchOriginalOrders(string? search, CancellationToken cancellationToken);
+        Task<IReadOnlyList<OrderItemTotalDTO>> GetOrderItemTotals(int orderId);
+        Task<IReadOnlyList<OrderItem>> GetOrderItems(int orderId, int offset, int limit, CancellationToken cancellationToken);
         Task<bool> IsOrderContractorAvailable(int id);
         Task<bool> IsOrderWarehouseAvailable(int id);
         Task<Enums.Result> ArchiveNewOrders(IReadOnlyCollection<int> ids);

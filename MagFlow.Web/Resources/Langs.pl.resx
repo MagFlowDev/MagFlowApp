@@ -2260,4 +2260,94 @@ i uprawnieniami użytkowników</value>
   <data name="Processes" xml:space="preserve">
     <value>Procesy</value>
   </data>
+  <data name="OrderItems" xml:space="preserve">
+    <value>Pozycje</value>
+  </data>
+  <data name="OrderDatesAndLinks" xml:space="preserve">
+    <value>Terminy i powiązania</value>
+  </data>
+  <data name="OrderSummary" xml:space="preserve">
+    <value>Podsumowanie</value>
+  </data>
+  <data name="OrderNoItems" xml:space="preserve">
+    <value>Zamówienie nie ma jeszcze pozycji.</value>
+  </data>
+  <data name="OrderNoContractor" xml:space="preserve">
+    <value>Brak przypisanego kontrahenta.</value>
+  </data>
+  <data name="OrderItemProductStatus" xml:space="preserve">
+    <value>Status produktu</value>
+  </data>
+  <data name="OrderItemUnitPrice" xml:space="preserve">
+    <value>Cena jednostkowa</value>
+  </data>
+  <data name="OrderDetailsLoadFailed" xml:space="preserve">
+    <value>Nie udało się wczytać szczegółów zamówienia.</value>
+  </data>
+  <data name="OrderProgress" xml:space="preserve">
+    <value>Postęp zamówienia</value>
+  </data>
+  <data name="OrderProgressPrevious" xml:space="preserve">
+    <value>Pokaż poprzedni etap</value>
+  </data>
+  <data name="OrderProgressNext" xml:space="preserve">
+    <value>Pokaż następny etap</value>
+  </data>
+  <data name="OrderProgressCompleted" xml:space="preserve">
+    <value>Etap ukończony</value>
+  </data>
+  <data name="OrderProgressSkipped" xml:space="preserve">
+    <value>Etap pominięty</value>
+  </data>
+  <data name="OrderStatusConfirmed" xml:space="preserve">
+    <value>Potwierdzone</value>
+  </data>
+  <data name="OrderStatusToReceive" xml:space="preserve">
+    <value>Do przyjęcia</value>
+  </data>
+  <data name="OrderStatusPicking" xml:space="preserve">
+    <value>Kompletowane</value>
+  </data>
+  <data name="OrderStatusWaiting" xml:space="preserve">
+    <value>Oczekujące</value>
+  </data>
+  <data name="OrderStatusProcessing" xml:space="preserve">
+    <value>Procesowane</value>
+  </data>
+  <data name="OrderStatusDiagnosis" xml:space="preserve">
+    <value>Diagnoza</value>
+  </data>
+  <data name="OrderStatusServicing" xml:space="preserve">
+    <value>Serwisowane</value>
+  </data>
+  <data name="OrderStatusToIssue" xml:space="preserve">
+    <value>Do wydania</value>
+  </data>
+  <data name="OrderStatusRented" xml:space="preserve">
+    <value>Wynajęte</value>
+  </data>
+  <data name="OrderStatusReturned" xml:space="preserve">
+    <value>Zwrócone</value>
+  </data>
+  <data name="OrderStatusFulfilled" xml:space="preserve">
+    <value>Zrealizowane</value>
+  </data>
+  <data name="OrderTotalQuantity" xml:space="preserve">
+    <value>Łączna ilość</value>
+  </data>
+  <data name="OrderNetValue" xml:space="preserve">
+    <value>Wartość netto</value>
+  </data>
+  <data name="OrderVat" xml:space="preserve">
+    <value>VAT</value>
+  </data>
+  <data name="OrderVatRate" xml:space="preserve">
+    <value>VAT {0:0.####}%</value>
+  </data>
+  <data name="OrderGrossValue" xml:space="preserve">
+    <value>Brutto</value>
+  </data>
+  <data name="OrderClientOrderNumber" xml:space="preserve">
+    <value>Numer zlecenia klienta</value>
+  </data>
 </root>

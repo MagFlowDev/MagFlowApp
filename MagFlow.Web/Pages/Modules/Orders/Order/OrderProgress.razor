@@ -1,0 +1,150 @@
+@using MudBlazor
+@using MudBlazor.Interop
+@using MudBlazor.Services
+@inject IResizeObserverFactory ResizeObservers
+@implements IAsyncDisposable
+
+<div class="order-progress">
+    @if (CanBrowse)
+    {
+        <div class="previous-step">
+            <MudIconButton Icon="@Icons.Material.Outlined.ChevronLeft" Size="Size.Small"
+                           aria-label="@Localizer[Langs.OrderProgressPrevious]"
+                           Disabled="@(_first == 0)" OnClick="@(() => Move(-1))" />
+        </div>
+    }
+
+    <ol @ref="_track" class="progress-track" start="@(_first + 1)"
+        aria-label="@Localizer[Langs.OrderProgress]">
+        @foreach (var step in Steps.Skip(_first).Take(_visibleCount))
+        {
+            <li @key="step" class="@StepClass(step.State)"
+                aria-current="@(step.State == OrderStepState.Current ? "step" : null)">
+                <span class="progress-dot" aria-hidden="true">
+                    @if (step.State == OrderStepState.Completed)
+                    {
+                        <MudIcon Icon="@Icons.Material.Outlined.Check" Style="font-size: 11px" />
+                    }
+                </span>
+                <span class="step-label">@step.Label</span>
+                @if (step.State == OrderStepState.Completed)
+                {
+                    <span class="visually-hidden">@Localizer[Langs.OrderProgressCompleted]</span>
+                }
+                else if (step.State == OrderStepState.Skipped)
+                {
+                    <span class="visually-hidden">@Localizer[Langs.OrderProgressSkipped]</span>
+                }
+            </li>
+        }
+    </ol>
+
+    @if (CanBrowse)
+    {
+        <div class="next-step">
+            <MudIconButton Icon="@Icons.Material.Outlined.ChevronRight" Size="Size.Small"
+                           aria-label="@Localizer[Langs.OrderProgressNext]"
+                           Disabled="@(_first == LastStart)" OnClick="@(() => Move(1))" />
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<OrderProgressStep> Steps { get; set; } = [];
+
+    private const int MaxVisibleSteps = 5;
+    private const int StepWidth = 124;
+    private int _visibleCount = MaxVisibleSteps;
+    private int _first;
+    private int _currentIndex;
+    private bool _browsed;
+    private bool _disposed;
+    private ElementReference _track;
+    private IResizeObserver? _observer;
+
+    private int LastStart => Math.Max(0, Steps.Count - _visibleCount);
+    private bool CanBrowse => Steps.Count > _visibleCount;
+
+    protected override void OnParametersSet()
+    {
+        _currentIndex = Enumerable.Range(0, Steps.Count)
+            .FirstOrDefault(index => Steps[index].State == OrderStepState.Current, -1);
+        Reposition();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+
+        var observer = ResizeObservers.Create();
+        _observer = observer;
+        observer.OnResized += OnTrackResized;
+        try
+        {
+            var size = await observer.Observe(_track);
+            if (size is not null)
+                Fit(size.Width);
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+    }
+
+    private void OnTrackResized(IDictionary<ElementReference, BoundingClientRect> entries)
+    {
+        if (entries.TryGetValue(_track, out var size))
+            _ = InvokeAsync(() => Fit(size.Width));
+    }
+
+    private void Fit(double width)
+    {
+        if (_disposed || width <= 0)
+            return;
+
+        var count = Math.Clamp((int)(width / StepWidth), 1, MaxVisibleSteps);
+        if (count == _visibleCount)
+            return;
+
+        _visibleCount = count;
+        Reposition();
+        StateHasChanged();
+    }
+
+    private void Reposition()
+    {
+        var start = _browsed ? _first : _currentIndex - _visibleCount / 2;
+        _first = Math.Clamp(start, 0, LastStart);
+    }
+
+    private void Move(int direction)
+    {
+        _browsed = true;
+        _first = Math.Clamp(_first + direction, 0, LastStart);
+    }
+
+    private static string StepClass(OrderStepState state) => state switch
+    {
+        OrderStepState.Current => "progress-step current-step",
+        OrderStepState.Completed => "progress-step completed-step",
+        OrderStepState.Skipped => "progress-step skipped-step",
+        _ => "progress-step"
+    };
+
+    public async ValueTask DisposeAsync()
+    {
+        _disposed = true;
+        if (_observer is null)
+            return;
+
+        _observer.OnResized -= OnTrackResized;
+        try
+        {
+            await _observer.DisposeAsync();
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+    }
+}
