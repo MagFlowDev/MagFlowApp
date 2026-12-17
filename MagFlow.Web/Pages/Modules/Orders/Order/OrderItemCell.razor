@@ -1,0 +1,43 @@
+@using Microsoft.AspNetCore.Components.Web
+@using MudBlazor
+
+<MudTextField T="string" @key="_revision" Value="@Value" ValueChanged="Change" Immediate="true"
+              Label="@(ShowLabel ? Label : null)" aria-label="@Label" InputMode="@Mode"
+              OnKeyDown="KeyDown" OnBlur="EndEdit" Variant="Variant.Outlined" Margin="Margin.Dense"
+              Class="my-0 flex-grow-0" Style="@Style" ReadOnly="@ReadOnly"
+              Placeholder="@(ShowLabel ? null : "—")"
+              Adornment="@(Symbol is null ? Adornment.None : Adornment.End)" AdornmentText="@Symbol" />
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = string.Empty;
+    [Parameter] public bool ShowLabel { get; set; }
+    [Parameter] public string? Symbol { get; set; }
+    [Parameter] public string Style { get; set; } = "width: clamp(7rem, 9cqi, 8rem)";
+    [Parameter] public InputMode Mode { get; set; } = InputMode.@decimal;
+    [Parameter] public bool ReadOnly { get; set; }
+    [Parameter] public string? Value { get; set; }
+    [Parameter, EditorRequired] public EventCallback<string> ValueChanged { get; set; }
+
+    private string? _beforeEdit;
+    private int _revision;
+
+    private Task Change(string? text)
+    {
+        if (ReadOnly)
+            return Task.CompletedTask;
+        _beforeEdit ??= Value ?? string.Empty;
+        return ValueChanged.InvokeAsync(text ?? string.Empty);
+    }
+
+    private void EndEdit() => _beforeEdit = null;
+
+    private async Task KeyDown(KeyboardEventArgs args)
+    {
+        if (args.Key == "Escape" && _beforeEdit is { } original && !ReadOnly)
+        {
+            EndEdit();
+            _revision++;
+            await ValueChanged.InvokeAsync(original);
+        }
+    }
+}

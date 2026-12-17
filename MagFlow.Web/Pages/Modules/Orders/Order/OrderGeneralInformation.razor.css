@@ -90,11 +90,15 @@
     overflow: hidden;
 }
 
-.order-table-region ::deep .order-item-note {
-    min-width: 8rem;
-    max-width: 18rem;
-    overflow-wrap: anywhere;
-    white-space: pre-line;
+.order-table-region ::deep .mud-table-body tr:has(.order-row-save),
+.order-table-region ::deep .mud-table-body tr:has(.order-row-save) + .order-parameters-row {
+    background-color: var(--mud-palette-primary-hover);
+}
+
+@container order-workspace (max-width: 90rem) {
+    .order-table-region ::deep .mud-table-root > :is(thead, tbody) > tr > .mud-table-cell {
+        padding-inline: 5px;
+    }
 }
 
 @container order-workspace (max-width: 43rem) {

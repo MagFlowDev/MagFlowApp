@@ -167,7 +167,12 @@ namespace MagFlow.EF
             builder.Entity<OrderDelivery>().HasOne(x => x.Order).WithMany().OnDelete(DeleteBehavior.NoAction);
             builder.Entity<OrderDelivery>().HasOne(x => x.Document).WithMany().OnDelete(DeleteBehavior.NoAction);
             builder.Entity<OrderDeliveryItem>().HasOne(x => x.OrderDelivery).WithMany().OnDelete(DeleteBehavior.NoAction);
-            builder.Entity<OrderItem>().HasOne(x => x.Order).WithMany().OnDelete(DeleteBehavior.NoAction);
+            builder.Entity<OrderItem>().HasOne(x => x.Order).WithMany(order => order.Items)
+                .HasForeignKey(x => x.OrderId).OnDelete(DeleteBehavior.NoAction);
+            builder.Entity<OrderItem>().HasOne(x => x.SourceOrderItem).WithMany().OnDelete(DeleteBehavior.NoAction);
+            builder.Entity<OrderItemParameter>().ToTable("OrderItemParameters").HasKey(x => new { x.OrderItemId, x.ParameterId });
+            builder.Entity<OrderItemParameter>().HasOne<OrderItem>().WithMany(x => x.Parameters).HasForeignKey(x => x.OrderItemId);
+            builder.Entity<OrderItemParameter>().HasOne(x => x.Parameter).WithMany().OnDelete(DeleteBehavior.NoAction);
             builder.Entity<Document>().HasOne(x => x.DocumentType).WithMany().OnDelete(DeleteBehavior.NoAction);
             builder.Entity<ProductComponent>().HasOne(x => x.Product).WithMany(x => x.Components).HasForeignKey(x => x.ProductId).OnDelete(DeleteBehavior.NoAction);
             builder.Entity<ProductComponent>().HasOne(x => x.Component).WithMany().OnDelete(DeleteBehavior.NoAction);

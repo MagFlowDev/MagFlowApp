@@ -10,6 +10,7 @@ namespace MagFlow.Web.Pages.Modules.Orders.Order
     public partial class Order : AuthComponentBase
     {
         private OrderDTO? _order;
+        private IReadOnlyList<OrderItemTotalDTO> _itemTotals = [];
         private string? _loadedOrderId;
         private int _loadVersion;
         private IReadOnlyList<OrderProgressStep> _progress = [];
@@ -47,6 +48,7 @@ namespace MagFlow.Web.Pages.Modules.Orders.Order
                     return;
 
                 _order = order;
+                _itemTotals = order.ItemTotals;
                 _progress = OrderProgressDefinition.Build(order, Localizer);
             }
             finally

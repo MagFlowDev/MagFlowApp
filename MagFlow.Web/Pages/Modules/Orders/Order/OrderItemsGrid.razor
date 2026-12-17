@@ -1,0 +1,257 @@
+@using MagFlow.BLL.Helpers
+@using MagFlow.BLL.Services.Interfaces
+@using MagFlow.Shared.Constants
+@using MagFlow.Shared.DTOs.CompanyScope
+@using MagFlow.Shared.Models
+@using MagFlow.Shared.Models.Enumerators
+@using MagFlow.Shared.Models.FormModels
+@using MagFlow.Web.Components.Buttons
+@using Microsoft.AspNetCore.Components.Authorization
+@using MudBlazor
+@inherits AuthComponentBase
+@using MagFlow.Web.Components.DataGrid
+@using MagFlow.Web.Components.Dialogs
+@inject IOrderService OrderService
+@inject IProductService ProductService
+@inject ILogger<OrderItemsGrid> Logger
+@inject ISnackbar Snackbar
+@inject IDialogService DialogService
+@implements IAsyncDisposable
+
+<MagFlowDataGrid @key="(Editing, ShowCode, _revision)" T="OrderItemDTO" VirtualizeServerData="LoadOrderItems"
+                 ShowPager="false" Virtualize="true" Height="100%" ItemSize="@(CanEdit ? 60 : 37)" OverscanCount="10"
+                 DataGridId="@MagFlow.Shared.Constants.Identificators.DataGridID.ORDER_ITEMS"
+                 Filterable="false" DisableFiltering="true" MultiSelection="true" SelectOnRowClick="false"
+                 Class="align-self-stretch mud-table-overflow-hidden flex-grow-1 dg-fixed-pager striped-grid overflow-x-auto my-2 shadow-none">
+    <ToolBarContent>
+        <MudText Typo="Typo.h6">@Localizer[Langs.OrderItems]</MudText>
+        <MudButton Variant="Variant.Text" Size="Size.Small" Class="ml-2" OnClick="ToggleAllParameters"
+                   aria-expanded="@(_expandAll ? "true" : "false")">
+            @Localizer[_expandAll ? Langs.OrderCollapseAllParameters : Langs.OrderExpandAllParameters]
+        </MudButton>
+        <MudSpacer />
+        @if (IsNew)
+        {
+            <AuthorizeView Policy="@Policies.Claims.ORDERS_EDIT" Context="auth">
+                <Authorized>
+                    <LoadingButton Color="Color.Error" Variant="Variant.Filled" StartIcon="@Icons.Material.Outlined.Delete"
+                                   Class="mr-2" Disabled="@(!CanModifySelection)" OnClick="DeleteSelectedItems">@Localizer[Langs.Delete]</LoadingButton>
+                    <MudButton Color="Color.Primary" Variant="Variant.Filled" Class="mr-2" Disabled="@_busy"
+                               OnClick="ToggleDraft">@Localizer[Editing ? Langs.Cancel : Langs.AddOrderItem]</MudButton>
+                    <MudButton Variant="Variant.Filled" Disabled="@(!CanModifySelection)"
+                               OnClick="SetCompletionDate">@Localizer[Langs.SetOrderItemsDueDate]</MudButton>
+                </Authorized>
+            </AuthorizeView>
+        }
+    </ToolBarContent>
+    <Columns>
+        <TemplateColumn T="OrderItemDTO" HeaderStyle="width: 1%">
+            <HeaderTemplate>
+                <MudTooltip Text="@Localizer[Langs.OrderItemSelectLoaded]">
+                    <MudCheckBox T="bool?" Value="@SelectedState" ValueChanged="ToggleLoaded" Disabled="@(Editing || _busy || ItemCount == 0)"
+                                 Dense="true" aria-label="@Localizer[Langs.OrderItemSelectLoaded]" />
+                </MudTooltip>
+            </HeaderTemplate>
+            <CellTemplate Context="row">
+                @if (row.Item.Id > 0)
+                {
+                    <MudCheckBox T="bool" Dense="true" Value="@_selected.Contains(row.Item.Id)" Disabled="@(Editing || _busy)"
+                                 ValueChanged="value => Toggle(row.Item.Id, value)" aria-label="@row.Item.Choice.Name" />
+                }
+            </CellTemplate>
+        </TemplateColumn>
+        <MagFlowTemplateColumn T="OrderItemDTO" TFilter="string" Title="@Localizer[Langs.Name]">
+            <CellTemplate Context="row">
+                @if (row.Item.Id == 0)
+                {
+                    <div style="min-width: 13rem">
+                        @if (Order.Kind == OrderKind.Internal)
+                        {
+                            <MudCheckBox T="bool" Value="@_fromStock" ValueChanged="ChangeSource" Disabled="@_busy" Dense="true" Label="@Localizer[Langs.OrderItemFromStock]" />
+                        }
+                        <MudAutocomplete T="OrderItemOption" @key="_fromStock" Value="@_form.Choice" ValueChanged="SelectChoice"
+                                         SearchFunc="Search" ToStringFunc="@(x => x?.Name)" Placeholder="@PickerLabel" Clearable="true"
+                                         RelativeWidth="DropdownWidth.Adaptive" AutoFocus="true" DebounceInterval="250" MaxItems="30" Variant="Variant.Outlined"
+                                         Margin="Margin.Dense" Disabled="@_busy" Strict="false" ResetValueOnEmptyText="true">
+                            <ItemTemplate Context="option">
+                                <MudText Typo="Typo.body2">@option.Name</MudText>
+                                @if (option.ItemId.HasValue || option.SourceOrderItemId.HasValue)
+                                {
+                                    <MudText Typo="Typo.caption">@OptionDetails(option)</MudText>
+                                }
+                            </ItemTemplate>
+                        </MudAutocomplete>
+                    </div>
+                }
+                else
+                {
+                    @row.Item.Choice.Name
+                }
+            </CellTemplate>
+        </MagFlowTemplateColumn>
+        @if (ShowCode)
+        {
+            <MagFlowTemplateColumn T="OrderItemDTO" TFilter="string" Title="@Localizer[Langs.Code]">
+                <CellTemplate Context="row">
+                    @if (Choice(row.Item) is { ItemId: int itemId, Code: { } code })
+                    {
+                        <MudLink Href="@($"/item/{itemId}")" Typo="Typo.body2">@(code)</MudLink>
+                    }
+                </CellTemplate>
+            </MagFlowTemplateColumn>
+        }
+        <MagFlowTemplateColumn T="OrderItemDTO" TFilter="string" Title="@Localizer[Langs.Status]">
+            <CellTemplate Context="row">
+                @if (Choice(row.Item)?.Status is { } status)
+                {
+                    <MudChip T="string" Class="m-0" Size="Size.Small" Color="@status.ToColor()">@status.GetDisplayName(Localizer)</MudChip>
+                }
+            </CellTemplate>
+        </MagFlowTemplateColumn>
+        <MagFlowTemplateColumn T="OrderItemDTO" TFilter="string" Title="@Localizer[Langs.Type]">
+            <CellTemplate Context="row">
+                @(row.Item.Id == 0 ? _product?.Type?.Name : row.Item.ProductType)
+            </CellTemplate>
+        </MagFlowTemplateColumn>
+        <MagFlowTemplateColumn T="OrderItemDTO" TFilter="string" Title="@Localizer[Langs.Category]">
+            <CellTemplate Context="row">
+                @(row.Item.Id == 0 ? _product?.Category?.Name : row.Item.ProductCategory)
+            </CellTemplate>
+        </MagFlowTemplateColumn>
+        <MagFlowTemplateColumn T="OrderItemDTO" TFilter="string" Title="@Localizer[Langs.UnitShort]">
+            <CellTemplate Context="row">
+                @if (row.Item.Id == 0)
+                {
+                    <MudSelect T="int" Value="@_form.UnitId" ValueChanged="ChangeUnit" aria-label="@Localizer[Langs.UnitShort]" Style="min-width: 5rem" Margin="Margin.Dense"
+                               Variant="Variant.Outlined" Disabled="@(_busy || _product?.Unit is null)" Strict="true">
+                        @foreach (var unit in Units)
+                        {
+                            <MudSelectItem Value="@unit.Id">@unit.Symbol</MudSelectItem>
+                        }
+                    </MudSelect>
+                }
+                else
+                {
+                    @row.Item.UnitSymbol
+                }
+            </CellTemplate>
+        </MagFlowTemplateColumn>
+        <MagFlowTemplateColumn T="OrderItemDTO" TFilter="string" Title="@Localizer[Langs.Quantity]">
+            <CellTemplate Context="row">
+                @if (CanEdit)
+                {
+                    <OrderItemCell @key="row.Item.Id" Label="@Localizer[Langs.Quantity]" Style="width: 4.5rem"
+                                   @bind-Value="EditFor(row.Item).Quantity" ReadOnly="@_busy" />
+                }
+                else
+                {
+                    @row.Item.Quantity.ToString("0.####")
+                }
+            </CellTemplate>
+        </MagFlowTemplateColumn>
+        <MagFlowTemplateColumn T="OrderItemDTO" TFilter="string" Title="@Localizer[Langs.Location]">
+            <CellTemplate Context="row">
+                @if (row.Item.Id == 0 && !UsesStock && Order.Kind != OrderKind.Complaint)
+                {
+                    <MudButton Size="Size.Small" OnClick="PickLocation" Disabled="@_busy" Variant="Variant.Outlined">
+                        @(_form.PlannedLocation?.Label ?? Localizer[Langs.AddLocation].Value)
+                    </MudButton>
+                }
+                else
+                {
+                    @Choice(row.Item)?.Location
+                }
+            </CellTemplate>
+        </MagFlowTemplateColumn>
+        <MagFlowTemplateColumn T="OrderItemDTO" TFilter="string" Title="@Localizer[Langs.PurchasePrice]">
+            <CellTemplate Context="row">
+                @if (CanEdit && Order.Kind == OrderKind.Purchase)
+                {
+                    <OrderItemCell @key="row.Item.Id" Label="@Localizer[Langs.PurchasePrice]" ReadOnly="@_busy"
+                                   @bind-Value="EditFor(row.Item).PurchasePrice"
+                                   Symbol="@EditFor(row.Item).Model.Currency.GetDisplayName(Localizer)" />
+                }
+                else
+                {
+                    @Money(row.Item, EditFor(row.Item).Model.PurchasePrice)
+                }
+            </CellTemplate>
+        </MagFlowTemplateColumn>
+        <MagFlowTemplateColumn T="OrderItemDTO" TFilter="string" Title="@Localizer[Langs.SellingPrice]">
+            <CellTemplate Context="row">
+                @if (CanEdit && Order.Kind.UsesSellingPrice())
+                {
+                    <OrderItemCell @key="row.Item.Id" Label="@Localizer[Langs.SellingPrice]" ReadOnly="@_busy"
+                                   @bind-Value="EditFor(row.Item).SellingPrice"
+                                   Symbol="@EditFor(row.Item).Model.Currency.GetDisplayName(Localizer)" />
+                }
+                else
+                {
+                    @Money(row.Item, EditFor(row.Item).Model.SellingPrice)
+                }
+            </CellTemplate>
+        </MagFlowTemplateColumn>
+        <MagFlowTemplateColumn T="OrderItemDTO" TFilter="string" Title="@Localizer[Langs.OrderServiceValue]">
+            <CellTemplate Context="row">
+                @if (CanEdit && Order.Kind.UsesServiceValue())
+                {
+                    <OrderItemCell @key="row.Item.Id" Label="@Localizer[Langs.OrderServiceValue]" ReadOnly="@_busy"
+                                   @bind-Value="EditFor(row.Item).ServiceValue"
+                                   Symbol="@EditFor(row.Item).Model.Currency.GetDisplayName(Localizer)" />
+                }
+                else
+                {
+                    @Money(row.Item, EditFor(row.Item).Model.ServiceValue)
+                }
+            </CellTemplate>
+        </MagFlowTemplateColumn>
+        <MagFlowTemplateColumn T="OrderItemDTO" TFilter="string" Title="@Localizer[Langs.OrderDueDate]">
+            <CellTemplate Context="row">
+                @if (CanEdit)
+                {
+                    <MudDatePicker @key="row.Item.Id" @bind-Date="EditFor(row.Item).Model.CompletionDate"
+                                   MinDate="@Order.OrderDate.Date" Disabled="@_busy" Clearable="true"
+                                   Variant="Variant.Outlined" Margin="Margin.Dense" Style="width: 11.5rem" />
+                }
+                else
+                {
+                    @row.Item.CompletionDate?.ToShortDateString()
+                }
+            </CellTemplate>
+        </MagFlowTemplateColumn>
+        <MagFlowActionColumn T="OrderItemDTO" Title="@Localizer[Langs.Actions]" CellClass="text-nowrap">
+            <CellTemplate Context="row">
+                @if (HasChanges(row.Item))
+                {
+                    <AuthorizeView Policy="@Policies.Claims.ORDERS_EDIT" Context="editor">
+                        <Authorized>
+                            <LoadingButton Size="Size.Small" Class="order-row-save" Color="Color.Success" Variant="Variant.Filled"
+                                           Loading="@(_savingId == row.Item.Id)" Disabled="@(_busy || Choice(row.Item) is null)"
+                                           StartIcon="@Icons.Material.Outlined.Check" OnClick="() => SaveRow(row.Item)">
+                                @Localizer[Langs.Save]
+                            </LoadingButton>
+                        </Authorized>
+                    </AuthorizeView>
+                }
+                else
+                {
+                    <MudButton Size="Size.Small" Variant="Variant.Filled" Disabled="true">@Localizer[Langs.Details]</MudButton>
+                }
+            </CellTemplate>
+        </MagFlowActionColumn>
+    </Columns>
+    <ChildRowRenderer Context="row">
+        @if (_expandAll && Choice(row.Item) != null)
+        {
+            <tr class="mud-table-row order-parameters-row">
+                <td colspan="@(ShowCode ? 14 : 13)" class="mud-table-cell">
+                    <OrderItemParameters @key="row.Item.Id" Parameters="@ParametersFor(row.Item)" Edit="@EditFor(row.Item)"
+                                         ReadOnly="@(!CanEdit || _busy)" Changed="StateHasChanged" />
+                </td>
+            </tr>
+        }
+    </ChildRowRenderer>
+    <NoRecordsContent>
+        <MudText Class="pa-4">@(_itemsLoadFailed ? Localizer[Langs.CouldNotLoadData] : Localizer[Langs.OrderNoItems])</MudText>
+    </NoRecordsContent>
+</MagFlowDataGrid>

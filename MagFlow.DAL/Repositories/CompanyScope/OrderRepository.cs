@@ -9,7 +9,7 @@ using Microsoft.Extensions.Logging;
 
 namespace MagFlow.DAL.Repositories.CompanyScope
 {
-    public class OrderRepository : BaseCompanyRepository<Order, OrderRepository>, IOrderRepository
+    public partial class OrderRepository : BaseCompanyRepository<Order, OrderRepository>, IOrderRepository
     {
         public OrderRepository(ICoreDbContextFactory coreContextFactory,
             ICompanyDbContextFactory companyContextFactory,
@@ -61,9 +61,7 @@ namespace MagFlow.DAL.Repositories.CompanyScope
         }
 
         private static IQueryable<OrderItem> ItemsForOrder(CompanyDbContext context, int orderId) =>
-            context.Orders.AsNoTracking()
-                .Where(order => order.Id == orderId)
-                .SelectMany(order => order.Items);
+            context.OrderItems.AsNoTracking().Where(item => item.OrderId == orderId);
 
         public async Task<IReadOnlyList<OrderItemTotalDTO>> GetOrderItemTotals(int orderId)
         {
@@ -71,23 +69,35 @@ namespace MagFlow.DAL.Repositories.CompanyScope
             return await ItemsForOrder(context, orderId)
                 .GroupBy(item => new
                 {
-                    item.Product!.UnitId,
-                    item.Product.Unit!.Symbol,
+                    UnitId = item.UnitId ?? item.Product!.UnitId,
+                    Symbol = item.UnitId != null ? item.Unit!.Symbol : item.Product!.Unit!.Symbol,
                     item.Currency,
                     item.VatRate
                 })
                 .Select(group => new OrderItemTotalDTO(
                     group.Key.UnitId, group.Key.Symbol, group.Key.Currency, group.Key.VatRate,
-                    group.Count(), group.Sum(item => item.Quantity), group.Sum(item => item.Price * item.Quantity)))
+                    group.Count(), group.Sum(item => item.Quantity),
+                    group.Sum(item => item.Price * item.Quantity + (item.ServiceValue ?? 0m)),
+                    group.Any(item => item.ItemId != null)))
                 .ToListAsync();
         }
 
         public async Task<IReadOnlyList<OrderItem>> GetOrderItems(int orderId, int offset, int limit, CancellationToken cancellationToken)
         {
             await using var context = _companyContextFactory.CreateDbContext();
-            return await ItemsForOrder(context, orderId)
+            return await ItemsForOrder(context, orderId).AsSplitQuery()
                 .OrderBy(item => item.Id)
                 .Skip(offset).Take(limit)
+                .Include(item => item.Order).ThenInclude(order => order!.OrderType)
+                .Include(item => item.Unit)
+                .Include(item => item.Warehouse).Include(item => item.Sector).Include(item => item.Row).Include(item => item.Slot)
+                .Include(item => item.Item).ThenInclude(stock => stock!.Warehouse)
+                .Include(item => item.Item).ThenInclude(stock => stock!.Sector)
+                .Include(item => item.Item).ThenInclude(stock => stock!.Row)
+                .Include(item => item.Item).ThenInclude(stock => stock!.Slot)
+                .Include(item => item.Parameters)
+                .Include(item => item.Product).ThenInclude(product => product!.Parameters.Where(p => p.RemovedAt == null))
+                    .ThenInclude(p => p.Parameter).ThenInclude(p => p!.Unit)
                 .Include(item => item.Product).ThenInclude(product => product!.Unit)
                 .Include(item => item.Product).ThenInclude(product => product!.Type)
                 .Include(item => item.Product).ThenInclude(product => product!.Category)

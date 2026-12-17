@@ -331,6 +331,15 @@ namespace MagFlow.Web.Resources {
         }
         
         /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Dodaj pozycję.
+        /// </summary>
+        public static string AddOrderItem {
+            get {
+                return ResourceManager.GetString("AddOrderItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Dodaj lub przeciągnij i upuść tutaj produkt.
         /// </summary>
         public static string AddOrDragComponent {
@@ -3535,6 +3544,15 @@ namespace MagFlow.Web.Resources {
         }
         
         /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Zwiń parametry.
+        /// </summary>
+        public static string OrderCollapseAllParameters {
+            get {
+                return ResourceManager.GetString("OrderCollapseAllParameters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Data zlecenia.
         /// </summary>
         public static string OrderDate {
@@ -3571,11 +3589,83 @@ namespace MagFlow.Web.Resources {
         }
         
         /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Rozwiń parametry.
+        /// </summary>
+        public static string OrderExpandAllParameters {
+            get {
+                return ResourceManager.GetString("OrderExpandAllParameters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         /// Wyszukuje zlokalizowany ciąg podobny do ciągu Brutto.
         /// </summary>
         public static string OrderGrossValue {
             get {
                 return ResourceManager.GetString("OrderGrossValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Towar z magazynu.
+        /// </summary>
+        public static string OrderItemFromStock {
+            get {
+                return ResourceManager.GetString("OrderItemFromStock", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Łączna ilość tego towaru w zamówieniu przekracza dostępny stan..
+        /// </summary>
+        public static string OrderItemInsufficientStock {
+            get {
+                return ResourceManager.GetString("OrderItemInsufficientStock", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Pozycja jest powiązana z dostawą lub reklamacją i nie można jej usunąć..
+        /// </summary>
+        public static string OrderItemInUse {
+            get {
+                return ResourceManager.GetString("OrderItemInUse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Termin realizacji nie może być wcześniejszy niż data zlecenia..
+        /// </summary>
+        public static string OrderItemInvalidDate {
+            get {
+                return ResourceManager.GetString("OrderItemInvalidDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Sprawdź format wpisanych wartości parametrów..
+        /// </summary>
+        public static string OrderItemInvalidParameter {
+            get {
+                return ResourceManager.GetString("OrderItemInvalidParameter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Kwoty muszą być nieujemne i mieć najwyżej 4 miejsca po przecinku. Stawka VAT musi wynosić od 0 do 100%..
+        /// </summary>
+        public static string OrderItemInvalidPrice {
+            get {
+                return ResourceManager.GetString("OrderItemInvalidPrice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Wybierz pozycję i jednostkę. Wpisz dodatnią ilość z maksymalnie 4 miejscami po przecinku..
+        /// </summary>
+        public static string OrderItemInvalidQuantity {
+            get {
+                return ResourceManager.GetString("OrderItemInvalidQuantity", resourceCulture);
             }
         }
         
@@ -3594,6 +3684,60 @@ namespace MagFlow.Web.Resources {
         public static string OrderItems {
             get {
                 return ResourceManager.GetString("OrderItems", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Czy usunąć zaznaczone pozycje zamówienia?.
+        /// </summary>
+        public static string OrderItemsDeletePrompt {
+            get {
+                return ResourceManager.GetString("OrderItemsDeletePrompt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Zaznacz wczytane pozycje.
+        /// </summary>
+        public static string OrderItemSelectLoaded {
+            get {
+                return ResourceManager.GetString("OrderItemSelectLoaded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Wybierz produkt.
+        /// </summary>
+        public static string OrderItemSelectProduct {
+            get {
+                return ResourceManager.GetString("OrderItemSelectProduct", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Wybierz pozycję źródłową.
+        /// </summary>
+        public static string OrderItemSelectSource {
+            get {
+                return ResourceManager.GetString("OrderItemSelectSource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Wybierz towar.
+        /// </summary>
+        public static string OrderItemSelectStock {
+            get {
+                return ResourceManager.GetString("OrderItemSelectStock", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Pozycja jest niedostępna lub zamówienia nie można już zmienić. Odśwież dane..
+        /// </summary>
+        public static string OrderItemUnavailable {
+            get {
+                return ResourceManager.GetString("OrderItemUnavailable", resourceCulture);
             }
         }
         
@@ -3855,6 +3999,15 @@ namespace MagFlow.Web.Resources {
         public static string Orders {
             get {
                 return ResourceManager.GetString("Orders", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Wartość usługi.
+        /// </summary>
+        public static string OrderServiceValue {
+            get {
+                return ResourceManager.GetString("OrderServiceValue", resourceCulture);
             }
         }
         
@@ -5007,6 +5160,15 @@ namespace MagFlow.Web.Resources {
         public static string SetNewPassword {
             get {
                 return ResourceManager.GetString("SetNewPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        /// Wyszukuje zlokalizowany ciąg podobny do ciągu Ustaw termin realizacji.
+        /// </summary>
+        public static string SetOrderItemsDueDate {
+            get {
+                return ResourceManager.GetString("SetOrderItemsDueDate", resourceCulture);
             }
         }
         

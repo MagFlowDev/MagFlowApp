@@ -48,7 +48,7 @@ namespace MagFlow.BLL.Services
 
             try
             {
-                var totals = await _orderRepository.GetOrderItemTotals(id);
+                var totals = await GetOrderItemTotals(id);
                 return OrderMapper.ToDTO(order, totals);
             }
             catch (Exception ex)
@@ -58,10 +58,40 @@ namespace MagFlow.BLL.Services
             }
         }
 
+        public async Task<IReadOnlyList<OrderItemTotalDTO>> GetOrderItemTotals(int orderId) =>
+            await _orderRepository.GetOrderItemTotals(orderId);
+
         public async Task<IReadOnlyList<OrderItemDTO>> GetOrderItems(int orderId, int offset, int limit, CancellationToken cancellationToken)
         {
             var items = await _orderRepository.GetOrderItems(orderId, offset, limit, cancellationToken);
             return items.Select(OrderMapper.ToItemDTO).ToArray();
+        }
+
+        public async Task<IReadOnlyList<OrderItemOption>> SearchOrderItems(int orderId, bool stock, string? search, CancellationToken token) =>
+            await _orderRepository.SearchOrderItems(orderId, stock, search, token);
+
+        public async Task<OrderItemError> SaveOrderItem(int orderId, OrderItemFormModel model) =>
+            await ChangeItems(userId => _orderRepository.SaveOrderItem(orderId, model, userId));
+
+        public async Task<OrderItemError> DeleteOrderItems(int orderId, int[] ids) =>
+            await ChangeItems(userId => _orderRepository.DeleteOrderItems(orderId, ids.Distinct().ToArray(), userId));
+
+        public async Task<OrderItemError> SetOrderItemsDueDate(int orderId, int[] ids, DateTime date) =>
+            await ChangeItems(userId => _orderRepository.SetOrderItemsDueDate(orderId, ids.Distinct().ToArray(), date.Date, userId));
+
+        private async Task<OrderItemError> ChangeItems(Func<Guid, Task<OrderItemError>> change)
+        {
+            if (_networkService.GetUserId() is not Guid userId || userId == Guid.Empty)
+                return OrderItemError.Failed;
+            try
+            {
+                return await change(userId);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Failed to modify order items");
+                return OrderItemError.Failed;
+            }
         }
 
         public override async Task<Enums.Result> DeleteEntity(OrderDTO dto) =>

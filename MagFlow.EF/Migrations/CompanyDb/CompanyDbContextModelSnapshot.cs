@@ -1094,16 +1094,19 @@ namespace MagFlow.EF.Migrations.CompanyDb
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTime?>("CompletionDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<int>("Currency")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ItemId")
                         .HasColumnType("int");
 
                     b.Property<string>("Note")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("OrderId")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("OrderId1")
                         .HasColumnType("int");
 
                     b.Property<decimal>("Price")
@@ -1113,23 +1116,84 @@ namespace MagFlow.EF.Migrations.CompanyDb
                     b.Property<int>("ProductId")
                         .HasColumnType("int");
 
+                    b.Property<decimal?>("PurchasePrice")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
                     b.Property<decimal>("Quantity")
                         .HasPrecision(18, 4)
                         .HasColumnType("decimal(18,4)");
+
+                    b.Property<int?>("RowId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("SectorId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("SellingPrice")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<decimal?>("ServiceValue")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<int?>("SlotId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("SourceOrderItemId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("UnitId")
+                        .HasColumnType("int");
 
                     b.Property<decimal>("VatRate")
                         .HasPrecision(18, 4)
                         .HasColumnType("decimal(18,4)");
 
+                    b.Property<int?>("WarehouseId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("ItemId");
 
                     b.HasIndex("OrderId");
 
-                    b.HasIndex("OrderId1");
-
                     b.HasIndex("ProductId");
 
+                    b.HasIndex("RowId");
+
+                    b.HasIndex("SectorId");
+
+                    b.HasIndex("SlotId");
+
+                    b.HasIndex("SourceOrderItemId");
+
+                    b.HasIndex("UnitId");
+
+                    b.HasIndex("WarehouseId");
+
                     b.ToTable("OrderItems");
+                });
+
+            modelBuilder.Entity("MagFlow.Domain.CompanyScope.OrderItemParameter", b =>
+                {
+                    b.Property<int>("OrderItemId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ParameterId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("OrderItemId", "ParameterId");
+
+                    b.HasIndex("ParameterId");
+
+                    b.ToTable("OrderItemParameters", (string)null);
                 });
 
             modelBuilder.Entity("MagFlow.Domain.CompanyScope.OrderType", b =>
@@ -2727,15 +2791,15 @@ namespace MagFlow.EF.Migrations.CompanyDb
 
             modelBuilder.Entity("MagFlow.Domain.CompanyScope.OrderItem", b =>
                 {
-                    b.HasOne("MagFlow.Domain.CompanyScope.Order", "Order")
+                    b.HasOne("MagFlow.Domain.CompanyScope.Item", "Item")
                         .WithMany()
+                        .HasForeignKey("ItemId");
+
+                    b.HasOne("MagFlow.Domain.CompanyScope.Order", "Order")
+                        .WithMany("Items")
                         .HasForeignKey("OrderId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
-
-                    b.HasOne("MagFlow.Domain.CompanyScope.Order", null)
-                        .WithMany("Items")
-                        .HasForeignKey("OrderId1");
 
                     b.HasOne("MagFlow.Domain.CompanyScope.Product", "Product")
                         .WithMany()
@@ -2743,9 +2807,65 @@ namespace MagFlow.EF.Migrations.CompanyDb
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("MagFlow.Domain.CompanyScope.WarehouseSectorRow", "Row")
+                        .WithMany()
+                        .HasForeignKey("RowId");
+
+                    b.HasOne("MagFlow.Domain.CompanyScope.WarehouseSector", "Sector")
+                        .WithMany()
+                        .HasForeignKey("SectorId");
+
+                    b.HasOne("MagFlow.Domain.CompanyScope.WarehouseSectorRowSlot", "Slot")
+                        .WithMany()
+                        .HasForeignKey("SlotId");
+
+                    b.HasOne("MagFlow.Domain.CompanyScope.OrderItem", "SourceOrderItem")
+                        .WithMany()
+                        .HasForeignKey("SourceOrderItemId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.HasOne("MagFlow.Domain.CompanyScope.Unit", "Unit")
+                        .WithMany()
+                        .HasForeignKey("UnitId");
+
+                    b.HasOne("MagFlow.Domain.CompanyScope.Warehouse", "Warehouse")
+                        .WithMany()
+                        .HasForeignKey("WarehouseId");
+
+                    b.Navigation("Item");
+
                     b.Navigation("Order");
 
                     b.Navigation("Product");
+
+                    b.Navigation("Row");
+
+                    b.Navigation("Sector");
+
+                    b.Navigation("Slot");
+
+                    b.Navigation("SourceOrderItem");
+
+                    b.Navigation("Unit");
+
+                    b.Navigation("Warehouse");
+                });
+
+            modelBuilder.Entity("MagFlow.Domain.CompanyScope.OrderItemParameter", b =>
+                {
+                    b.HasOne("MagFlow.Domain.CompanyScope.OrderItem", null)
+                        .WithMany("Parameters")
+                        .HasForeignKey("OrderItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MagFlow.Domain.CompanyScope.CustomParameter", "Parameter")
+                        .WithMany()
+                        .HasForeignKey("ParameterId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Parameter");
                 });
 
             modelBuilder.Entity("MagFlow.Domain.CompanyScope.OrderType", b =>
@@ -3345,6 +3465,11 @@ namespace MagFlow.EF.Migrations.CompanyDb
             modelBuilder.Entity("MagFlow.Domain.CompanyScope.OrderDelivery", b =>
                 {
                     b.Navigation("Items");
+                });
+
+            modelBuilder.Entity("MagFlow.Domain.CompanyScope.OrderItem", b =>
+                {
+                    b.Navigation("Parameters");
                 });
 
             modelBuilder.Entity("MagFlow.Domain.CompanyScope.Process", b =>
