@@ -97,7 +97,7 @@
                                 @switch (_currentSection)
                                 {
                                     case SectionsEnums.OrderDetailsSection.GeneralInformation:
-                                        <OrderGeneralInformation @key="_order" Order="@_order" />
+                                        <OrderGeneralInformation @key="_order.Id" Order="@_order" @bind-ItemTotals="_itemTotals" />
                                         break;
                                     case SectionsEnums.OrderDetailsSection.Processes:
                                         <OrderProcesses />

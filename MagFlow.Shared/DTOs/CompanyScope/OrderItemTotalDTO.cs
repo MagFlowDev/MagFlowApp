@@ -9,5 +9,6 @@ namespace MagFlow.Shared.DTOs.CompanyScope
         decimal VatRate,
         int Count,
         decimal Quantity,
-        decimal Value);
+        decimal Value,
+        bool HasStockItems);
 }

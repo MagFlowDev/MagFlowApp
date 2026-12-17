@@ -30,6 +30,7 @@
             </AuthorizeView>
             <AuthorizeView Policy="@Policies.Claims.ORDERS_ADD">
                 <MudMenu Label="@Localizer[Langs.AddOrder]" Color="Color.Primary" Variant="Variant.Filled"
+                         RelativeWidth="DropdownWidth.Relative"
                          EndIcon="@Icons.Material.Filled.ArrowDropDown" Class="mr-2" Disabled="@(ActiveOrderTypes.Count == 0)">
                     @foreach (var type in ActiveOrderTypes)
                     {

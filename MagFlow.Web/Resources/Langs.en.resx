@@ -2349,4 +2349,58 @@
   <data name="OrderClientOrderNumber" xml:space="preserve">
     <value>Customer order number</value>
   </data>
+  <data name="AddOrderItem" xml:space="preserve">
+    <value>Add line</value>
+  </data>
+  <data name="SetOrderItemsDueDate" xml:space="preserve">
+    <value>Set due date</value>
+  </data>
+  <data name="OrderServiceValue" xml:space="preserve">
+    <value>Service value</value>
+  </data>
+  <data name="OrderItemsDeletePrompt" xml:space="preserve">
+    <value>Delete the selected order lines?</value>
+  </data>
+  <data name="OrderItemSelectProduct" xml:space="preserve">
+    <value>Select a product</value>
+  </data>
+  <data name="OrderItemSelectStock" xml:space="preserve">
+    <value>Select a stock item</value>
+  </data>
+  <data name="OrderItemSelectSource" xml:space="preserve">
+    <value>Select an original line</value>
+  </data>
+  <data name="OrderItemFromStock" xml:space="preserve">
+    <value>From stock</value>
+  </data>
+  <data name="OrderItemInvalidQuantity" xml:space="preserve">
+    <value>Select a line and unit. Enter a positive quantity with up to 4 decimal places.</value>
+  </data>
+  <data name="OrderItemInvalidPrice" xml:space="preserve">
+    <value>Amounts must be non-negative with at most 4 decimal places. VAT must be between 0 and 100%.</value>
+  </data>
+  <data name="OrderItemInvalidDate" xml:space="preserve">
+    <value>The due date cannot be earlier than the order date.</value>
+  </data>
+  <data name="OrderItemInvalidParameter" xml:space="preserve">
+    <value>Check the format of the parameter values you entered.</value>
+  </data>
+  <data name="OrderItemUnavailable" xml:space="preserve">
+    <value>The line is unavailable or the order can no longer be changed. Refresh the data.</value>
+  </data>
+  <data name="OrderItemInsufficientStock" xml:space="preserve">
+    <value>The total quantity of this item on the order exceeds available stock.</value>
+  </data>
+  <data name="OrderItemInUse" xml:space="preserve">
+    <value>A line is linked to a delivery or complaint and cannot be deleted.</value>
+  </data>
+  <data name="OrderItemSelectLoaded" xml:space="preserve">
+    <value>Select loaded lines</value>
+  </data>
+  <data name="OrderCollapseAllParameters" xml:space="preserve">
+    <value>Collapse parameters</value>
+  </data>
+  <data name="OrderExpandAllParameters" xml:space="preserve">
+    <value>Expand parameters</value>
+  </data>
 </root>

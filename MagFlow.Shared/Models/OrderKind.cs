@@ -17,6 +17,15 @@ namespace MagFlow.Shared.Models
 
     public static class OrderKindExtensions
     {
+        public static bool RequiresStockItem(this OrderKind kind) =>
+            kind is OrderKind.Sale or OrderKind.Mixed or OrderKind.Rental;
+
+        public static bool UsesSellingPrice(this OrderKind kind) =>
+            kind is OrderKind.Sale or OrderKind.Mixed or OrderKind.Rental;
+
+        public static bool UsesServiceValue(this OrderKind kind) =>
+            kind is OrderKind.Service or OrderKind.Mixed or OrderKind.Maintenance;
+
         public static bool HasPlan(this OrderKind kind) =>
             kind is OrderKind.Purchase or OrderKind.Sale or OrderKind.Service or OrderKind.Mixed;
 

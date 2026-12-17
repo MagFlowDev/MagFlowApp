@@ -2350,4 +2350,58 @@ i uprawnieniami użytkowników</value>
   <data name="OrderClientOrderNumber" xml:space="preserve">
     <value>Numer zlecenia klienta</value>
   </data>
+  <data name="AddOrderItem" xml:space="preserve">
+    <value>Dodaj pozycję</value>
+  </data>
+  <data name="SetOrderItemsDueDate" xml:space="preserve">
+    <value>Ustaw termin realizacji</value>
+  </data>
+  <data name="OrderServiceValue" xml:space="preserve">
+    <value>Wartość usługi</value>
+  </data>
+  <data name="OrderItemsDeletePrompt" xml:space="preserve">
+    <value>Czy usunąć zaznaczone pozycje zamówienia?</value>
+  </data>
+  <data name="OrderItemSelectProduct" xml:space="preserve">
+    <value>Wybierz produkt</value>
+  </data>
+  <data name="OrderItemSelectStock" xml:space="preserve">
+    <value>Wybierz towar</value>
+  </data>
+  <data name="OrderItemSelectSource" xml:space="preserve">
+    <value>Wybierz pozycję źródłową</value>
+  </data>
+  <data name="OrderItemFromStock" xml:space="preserve">
+    <value>Towar z magazynu</value>
+  </data>
+  <data name="OrderItemInvalidQuantity" xml:space="preserve">
+    <value>Wybierz pozycję i jednostkę. Wpisz dodatnią ilość z maksymalnie 4 miejscami po przecinku.</value>
+  </data>
+  <data name="OrderItemInvalidPrice" xml:space="preserve">
+    <value>Kwoty muszą być nieujemne i mieć najwyżej 4 miejsca po przecinku. Stawka VAT musi wynosić od 0 do 100%.</value>
+  </data>
+  <data name="OrderItemInvalidDate" xml:space="preserve">
+    <value>Termin realizacji nie może być wcześniejszy niż data zlecenia.</value>
+  </data>
+  <data name="OrderItemInvalidParameter" xml:space="preserve">
+    <value>Sprawdź format wpisanych wartości parametrów.</value>
+  </data>
+  <data name="OrderItemUnavailable" xml:space="preserve">
+    <value>Pozycja jest niedostępna lub zamówienia nie można już zmienić. Odśwież dane.</value>
+  </data>
+  <data name="OrderItemInsufficientStock" xml:space="preserve">
+    <value>Łączna ilość tego towaru w zamówieniu przekracza dostępny stan.</value>
+  </data>
+  <data name="OrderItemInUse" xml:space="preserve">
+    <value>Pozycja jest powiązana z dostawą lub reklamacją i nie można jej usunąć.</value>
+  </data>
+  <data name="OrderItemSelectLoaded" xml:space="preserve">
+    <value>Zaznacz wczytane pozycje</value>
+  </data>
+  <data name="OrderCollapseAllParameters" xml:space="preserve">
+    <value>Zwiń parametry</value>
+  </data>
+  <data name="OrderExpandAllParameters" xml:space="preserve">
+    <value>Rozwiń parametry</value>
+  </data>
 </root>

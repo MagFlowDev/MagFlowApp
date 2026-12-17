@@ -15,6 +15,7 @@ namespace MagFlow.Shared.DTOs.CompanyScope
         public string? OrderTypeName { get; init; }
         public OrderKind Kind { get; init; }
         public DateTime OrderDate { get; init; }
+        public DateTime? ConfirmedAt { get; init; }
         public string? ClientOrderNumber { get; init; }
         public string? Note { get; init; }
         public int? OriginalOrderId { get; init; }

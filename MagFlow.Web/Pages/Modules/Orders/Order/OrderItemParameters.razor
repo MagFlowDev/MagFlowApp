@@ -1,0 +1,46 @@
+@using MagFlow.BLL.Helpers
+@using MagFlow.Shared.DTOs.CompanyScope
+@using MagFlow.Shared.Models
+@using MudBlazor
+
+<div class="d-flex flex-wrap align-center py-2" style="gap: 8px 12px">
+    @foreach (var field in Parameters)
+    {
+        <OrderItemCell @key="field.ParameterId" Label="@field.Name" ShowLabel="true" Symbol="@field.Symbol"
+                       Mode="InputMode.text" Style="width: 10rem" ReadOnly="@ReadOnly"
+                       Value="@Edit.Model.Values.GetValueOrDefault(field.ParameterId)"
+                       ValueChanged="value => SetParameter(field.ParameterId, value)" />
+    }
+    <OrderItemCell Label="@Localizer[Langs.TaxRate]" ShowLabel="true" Symbol="%" Style="width: 7rem"
+                   @bind-Value="Edit.VatRate" @bind-Value:after="NotifyChange" ReadOnly="@ReadOnly" />
+    <div style="width: 7rem">
+        <MudSelect T="Enums.Currency" @bind-Value="Edit.Model.Currency" @bind-Value:after="NotifyChange"
+                   ReadOnly="@(ReadOnly || Edit.Model.Choice?.ItemId != null)" Label="@Localizer[Langs.Currency]"
+                   Class="my-0" Margin="Margin.Dense" Variant="Variant.Outlined">
+            @foreach (var currency in Enum.GetValues<Enums.Currency>())
+            {
+                <MudSelectItem Value="@currency">@currency.GetDisplayName(Localizer)</MudSelectItem>
+            }
+        </MudSelect>
+    </div>
+    <OrderItemCell Label="@Localizer[Langs.OrderNotes]" ShowLabel="true" Mode="InputMode.text"
+                   Style="width: 16rem" ReadOnly="@ReadOnly"
+                   @bind-Value="Edit.Model.Note" @bind-Value:after="NotifyChange" />
+</div>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<OrderItemValue> Parameters { get; set; } = [];
+    [Parameter, EditorRequired] public OrderItemEdit Edit { get; set; } = default!;
+    [Parameter] public bool ReadOnly { get; set; }
+    [Parameter] public EventCallback Changed { get; set; }
+
+    private Task NotifyChange() => Changed.InvokeAsync();
+
+    private Task SetParameter(int id, string value)
+    {
+        if (ReadOnly)
+            return Task.CompletedTask;
+        Edit.Model.Values[id] = value;
+        return NotifyChange();
+    }
+}

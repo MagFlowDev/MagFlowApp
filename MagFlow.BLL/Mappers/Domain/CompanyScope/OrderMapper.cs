@@ -20,6 +20,7 @@ namespace MagFlow.BLL.Mappers.Domain.CompanyScope
             CreatedAt = order.CreatedAt,
             RemovedAt = order.RemovedAt,
             OrderDate = order.OrderDate,
+            ConfirmedAt = order.ConfirmedAt,
             ClientOrderNumber = order.ClientOrderNumber,
             Note = order.Note,
             OriginalOrderId = order.OriginalOrderId,
@@ -35,25 +36,50 @@ namespace MagFlow.BLL.Mappers.Domain.CompanyScope
             ItemTotals = itemTotals ?? [],
             Value = itemTotals is not null
                 ? SingleCurrencyValue(itemTotals, group => group.Currency, group => group.Value)
-                : SingleCurrencyValue(order.Items, item => item.Currency, item => item.Price * item.Quantity)
+                : SingleCurrencyValue(order.Items, item => item.Currency, item => item.Price * item.Quantity + (item.ServiceValue ?? 0m))
         };
 
         private static decimal? SingleCurrencyValue<T>(IEnumerable<T>? items, Func<T, Enums.Currency> currency, Func<T, decimal> value) =>
             items is not null && items.Select(currency).Distinct().Count() == 1 ? items.Sum(value) : null;
 
-        internal static OrderItemDTO ToItemDTO(OrderItem item) => new(
-            item.Id,
-            item.Product?.Name,
-            item.Product?.Code,
-            item.Product?.Status,
-            item.Product?.Type?.Name,
-            item.Product?.Category?.Name,
-            item.Product?.UnitId,
-            item.Product?.Unit?.Symbol,
-            item.Quantity,
-            item.Price,
-            item.VatRate,
-            item.Currency,
-            item.Note);
+        internal static OrderItemDTO ToItemDTO(OrderItem item)
+        {
+            var product = item.Product!;
+            var stock = item.Item;
+            var unit = item.Unit ?? product.Unit;
+            var planned = item.WarehouseId.HasValue
+                ? new OrderItemLocation(item.WarehouseId, item.SectorId, item.RowId, item.SlotId,
+                    OrderItemLocation.Format(item.Warehouse?.Name, item.Sector?.Name, item.Row?.Name, item.Slot?.Name))
+                : null;
+            var values = item.Parameters.ToDictionary(x => x.ParameterId, x => x.Value);
+            var kind = item.Order?.OrderType?.Kind;
+            return new OrderItemDTO
+            {
+                Id = item.Id,
+                Choice = new OrderItemOption(product.Id, product.Name, stock?.Id, stock?.Code,
+                    stock is null ? planned?.Label : stock.Location ?? OrderItemLocation.Format(
+                        stock.Warehouse?.Name, stock.Sector?.Name, stock.Row?.Name, stock.Slot?.Name),
+                    SourceOrderItemId: item.SourceOrderItemId, Status: stock?.Status ?? product.Status),
+                ProductType = product.Type?.Name,
+                ProductCategory = product.Category?.Name,
+                UnitId = unit?.Id ?? product.UnitId,
+                UnitSymbol = unit?.Symbol,
+                Quantity = item.Quantity,
+                PlannedLocation = planned,
+                PurchasePrice = item.PurchasePrice,
+                SellingPrice = item.SellingPrice,
+                // Older service lines stored a unit price. New lines keep an unset service value distinct from zero.
+                ServiceValue = item.ServiceValue ?? (item.Price != 0m && kind is (OrderKind.Service or OrderKind.Maintenance)
+                    ? item.Price * item.Quantity : null),
+                VatRate = item.VatRate,
+                Currency = item.Currency,
+                CompletionDate = item.CompletionDate,
+                Note = item.Note,
+                Parameters = product.Parameters.Where(p => p.Parameter is { RemovedAt: null })
+                    .OrderBy(p => p.Id)
+                    .Select(p => new OrderItemValue(p.ParameterId, p.Parameter!.Name, p.Parameter.Unit?.Symbol,
+                        p.Parameter.ValueType, p.IsRequired, values.GetValueOrDefault(p.ParameterId, string.Empty))).ToArray()
+            };
+        }
     }
 }
